@@ -51,6 +51,11 @@ export default class extends React.Component<EditorProps> {
     });
   }
 
+  componentWillUnmount() {
+    // Without this, React 18+ StrictMode (mount -> unmount -> mount) left two editors in the page.
+    this.editorInst?.destroy();
+  }
+
   shouldComponentUpdate(nextProps: EditorProps) {
     const instance = this.getInstance();
     const { height, previewStyle } = nextProps;

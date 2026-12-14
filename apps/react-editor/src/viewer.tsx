@@ -51,6 +51,10 @@ export default class ViewerComponent extends React.Component<ViewerProps> {
     });
   }
 
+  componentWillUnmount() {
+    this.viewerInst?.destroy();
+  }
+
   shouldComponentUpdate(nextProps: ViewerProps) {
     this.bindEventHandlers(nextProps);
 

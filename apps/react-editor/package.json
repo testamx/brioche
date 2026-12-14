@@ -27,12 +27,12 @@
   "license": "MIT",
   "browserslist": "last 2 versions, ie 11",
   "peerDependencies": {
-    "react": "^17.0.1"
+    "react": "^17.0.1 || ^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@types/react": "^17.0.3",
-    "react": "^17.0.1",
-    "react-dom": "^17.0.1"
+    "@types/react": "^19.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "dependencies": {
     "brioche-editor": "^3.3.0"
@@ -46,5 +46,6 @@
       "name": "NHN Cloud FE Development Lab (original TOAST UI Editor)",
       "url": "https://github.com/nhn/tui.editor"
     }
-  ]
+  ],
+  "types": "index.d.ts"
 }

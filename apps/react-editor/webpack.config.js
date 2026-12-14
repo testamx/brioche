@@ -48,7 +48,7 @@ const config = {
   plugins: [
     new webpack.BannerPlugin({
       banner: [
-        'TOAST UI Editor : React Wrapper',
+        'Brioche Editor : React Wrapper',
         `@version ${version} | ${new Date().toDateString()}`,
         `@author ${author}`,
         `@license ${license}`,
