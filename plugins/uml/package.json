@@ -41,7 +41,7 @@
     "build": "webpack build && npm run build:cdn"
   },
   "devDependencies": {
-    "@types/plantuml-encoder": "^1.4.0",
+    "@types/plantuml-encoder": "^1.4.2",
     "cross-env": "^6.0.3"
   },
   "dependencies": {
