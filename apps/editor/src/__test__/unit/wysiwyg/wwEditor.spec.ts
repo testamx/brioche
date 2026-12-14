@@ -8,6 +8,7 @@ import { WwToDOMAdaptor } from '@/wysiwyg/adaptor/wwToDOMAdaptor';
 import { createHTMLSchemaMap } from '@/wysiwyg/nodes/html';
 import { sanitizeHTML } from '@/sanitizer/htmlSanitizer';
 import { createHTMLrenderer } from '../markdown/util';
+import { normalizeAttrs } from '../attrOrder';
 
 jest.useFakeTimers();
 
@@ -15,7 +16,7 @@ describe('WysiwygEditor', () => {
   let wwe: WysiwygEditor, em: EventEmitter, el: HTMLElement;
 
   function assertToContainHTML(html: string) {
-    expect(wwe.view.dom.innerHTML).toContain(html);
+    expect(normalizeAttrs(wwe.view.dom.innerHTML)).toContain(normalizeAttrs(html));
   }
 
   function setContent(content: string) {

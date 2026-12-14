@@ -1,4 +1,4 @@
-import type { I18n } from '@toast-ui/editor';
+import type { I18n } from 'brioche-editor';
 
 export function addLangs(i18n: I18n) {
   i18n.setLanguage('ar', {

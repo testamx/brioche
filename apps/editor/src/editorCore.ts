@@ -19,7 +19,7 @@ import {
 } from '@t/editor';
 import { PluginCommandMap, PluginInfoResult, CommandFn } from '@t/plugin';
 
-import { sendHostName, sanitizeLinkAttribute, deepMergedCopy } from './utils/common';
+import { sanitizeLinkAttribute, deepMergedCopy } from './utils/common';
 
 import MarkdownEditor from './markdown/mdEditor';
 import MarkdownPreview from './markdown/mdPreview';
@@ -33,7 +33,7 @@ import Viewer from './viewer';
 import i18n, { I18n } from './i18n/i18n';
 import { getPluginInfo } from './helper/plugin';
 
-import { ToastMark } from '@toast-ui/toastmark';
+import { ToastMark } from 'brioche-toastmark';
 import { WwToDOMAdaptor } from './wysiwyg/adaptor/wwToDOMAdaptor';
 import { ScrollSync } from './markdown/scroll/scrollSync';
 import { addDefaultImageBlobHook } from './helper/image';
@@ -70,7 +70,7 @@ import { Pos } from '@t/toastmark';
  *         @param {addImageBlobHook} [options.hooks.addImageBlobHook] - hook for image upload
  *     @param {string} [options.language='en-US'] - language
  *     @param {boolean} [options.useCommandShortcut=true] - whether use keyboard shortcuts to perform commands
- *     @param {boolean} [options.usageStatistics=true] - send hostname to google analytics
+ *     @param {boolean} [options.usageStatistics=false] - ignored: Brioche never sends usage statistics (kept for compatibility)
  *     @param {Array.<string|toolbarItemsValue>} [options.toolbarItems] - toolbar items.
  *     @param {boolean} [options.hideModeSwitch=false] - hide mode switch tab bar
  *     @param {Array.<function|Array>} [options.plugins] - Array of plugins. A plugin can be either a function or an array in the form of [function, options].
@@ -135,7 +135,7 @@ class ToastUIEditorCore {
         minHeight: '200px',
         language: 'en-US',
         useCommandShortcut: true,
-        usageStatistics: true,
+        usageStatistics: false,
         toolbarItems: [
           ['heading', 'bold', 'italic', 'strike'],
           ['hr', 'quote'],
@@ -271,10 +271,6 @@ class ToastUIEditorCore {
       this.wwEditor.commands,
       () => this.mode
     );
-
-    if (this.options.usageStatistics) {
-      sendHostName();
-    }
 
     this.scrollSync = new ScrollSync(this.mdEditor, this.preview, this.eventEmitter);
     this.addInitEvent();

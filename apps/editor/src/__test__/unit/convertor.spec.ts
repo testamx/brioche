@@ -1,6 +1,6 @@
 import { source, oneLineTrim } from 'common-tags';
 
-import { Context, MdNode, Parser, HTMLConvertorMap } from '@toast-ui/toastmark';
+import { Context, MdNode, Parser, HTMLConvertorMap } from 'brioche-toastmark';
 
 import { Node, Schema } from 'prosemirror-model';
 import { createSpecs } from '@/wysiwyg/specCreator';
@@ -13,6 +13,7 @@ import { ToMdConvertorMap, ToMdConvertorContext, NodeInfo, MarkInfo } from '@t/c
 import { createHTMLSchemaMap } from '@/wysiwyg/nodes/html';
 import { sanitizeHTML } from '@/sanitizer/htmlSanitizer';
 import { createHTMLrenderer } from './markdown/util';
+import { normalizeAttrs } from './attrOrder';
 
 function createSchema() {
   const specs = createSpecs({});
@@ -37,7 +38,7 @@ describe('Convertor', () => {
     const wwNode = convertor.toWysiwygModel(mdNode);
     const result = convertor.toMarkdownText(wwNode!);
 
-    expect(result).toBe(expected);
+    expect(normalizeAttrs(result)).toBe(normalizeAttrs(expected));
   }
 
   beforeEach(() => {

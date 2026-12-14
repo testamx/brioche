@@ -1,6 +1,7 @@
 import { oneLineTrim } from 'common-tags';
 import Viewer from '@/viewer';
 import { createHTMLrenderer, removeDataAttr } from './markdown/util';
+import { normalizeAttrs } from './attrOrder';
 
 describe('Viewer', () => {
   let viewer: Viewer, container: HTMLElement;
@@ -67,6 +68,6 @@ describe('Viewer', () => {
     const expected =
       '<iframe width="420" height="315" src="https://www.youtube.com/embed/XyenY12fzAk"></iframe>';
 
-    expect(getViewerHTML()).toBe(expected);
+    expect(normalizeAttrs(getViewerHTML())).toBe(normalizeAttrs(expected));
   });
 });

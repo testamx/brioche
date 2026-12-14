@@ -1,6 +1,6 @@
 import ColorPicker from 'tui-color-picker';
-import type { Context } from '@toast-ui/toastmark';
-import type { PluginContext, PluginInfo, HTMLMdNode, I18n } from '@toast-ui/editor';
+import type { Context } from 'brioche-toastmark';
+import type { PluginContext, PluginInfo, HTMLMdNode, I18n } from 'brioche-editor';
 import type { Transaction, Selection, TextSelection } from 'prosemirror-state';
 import { PluginOptions } from '@t/index';
 import { addLangs } from './i18n/langs';
@@ -76,10 +76,11 @@ export default function colorSyntaxPlugin(
   context: PluginContext,
   options: PluginOptions = {}
 ): PluginInfo {
-  const { eventEmitter, i18n, usageStatistics = true, pmState } = context;
+  const { eventEmitter, i18n, pmState } = context;
   const { preset } = options;
   const container = document.createElement('div');
-  const colorPickerOption: ColorPickerOption = { container, usageStatistics };
+  // Brioche never sends usage statistics, including from the color picker.
+  const colorPickerOption: ColorPickerOption = { container, usageStatistics: false };
 
   addLangs(i18n);
 

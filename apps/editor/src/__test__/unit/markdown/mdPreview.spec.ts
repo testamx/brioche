@@ -1,9 +1,10 @@
-import { MdPos, ToastMark } from '@toast-ui/toastmark';
+import { MdPos, ToastMark } from 'brioche-toastmark';
 import MarkdownPreview, { CLASS_HIGHLIGHT } from '@/markdown/mdPreview';
 import MarkdownEditor from '@/markdown/mdEditor';
 import EventEmitter from '@/event/eventEmitter';
 import * as sanitizer from '@/sanitizer/htmlSanitizer';
 import { createHTMLrenderer, removeDataAttr } from './util';
+import { normalizeAttrs } from '../attrOrder';
 
 function getHTML(preview: MarkdownPreview) {
   return removeDataAttr(preview.getHTML());
@@ -248,8 +249,10 @@ describe('Preview with html renderer', () => {
 
     eventEmitter.emit('updatePreview', editResult);
 
-    expect(getHTML(preview)).toBe(
-      '<iframe src="https://www.youtube.com/embed/XyenY12fzAk" height="315" width="420"></iframe>'
+    expect(normalizeAttrs(getHTML(preview))).toBe(
+      normalizeAttrs(
+        '<iframe src="https://www.youtube.com/embed/XyenY12fzAk" height="315" width="420"></iframe>'
+      )
     );
   });
 

@@ -1,10 +1,9 @@
 {
-  "name": "@toast-ui/editor",
-  "version": "3.2.3",
-  "description": "GFM  Markdown Wysiwyg Editor - Productive and Extensible",
+  "name": "brioche-editor",
+  "version": "3.3.0",
+  "description": "Maintained, drop-in successor to TOAST UI Editor: GFM Markdown + WYSIWYG editor",
   "keywords": [
-    "nhn",
-    "nhn cloud",
+    "brioche",
     "toast",
     "toastui",
     "toast-ui",
@@ -12,7 +11,8 @@
     "wysiwyg",
     "editor",
     "preview",
-    "gfm"
+    "gfm",
+    "toast-ui-editor"
   ],
   "main": "dist/toastui-editor.js",
   "module": "dist/esm/",
@@ -48,17 +48,17 @@
     "dist/i18n",
     "types"
   ],
-  "author": "NHN Cloud FE Development Lab <dl_javascript@nhn.com>",
+  "author": "Brioche contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nhn/tui.editor.git",
+    "url": "git+https://github.com/testamx/brioche.git",
     "directory": "apps/editor"
   },
   "bugs": {
-    "url": "https://github.com/nhn/tui.editor/issues"
+    "url": "https://github.com/testamx/brioche/issues"
   },
-  "homepage": "https://ui.toast.com",
+  "homepage": "https://github.com/testamx/brioche#readme",
   "browserslist": "last 2 versions, not ie <= 10",
   "scripts": {
     "lint": "eslint .",
@@ -78,17 +78,24 @@
   },
   "devDependencies": {
     "@toast-ui/release-notes": "^2.0.1",
-    "@types/dompurify": "2.3.3",
     "cross-env": "^6.0.3"
   },
   "dependencies": {
-    "dompurify": "^2.3.3",
+    "dompurify": "^3.5.1",
     "prosemirror-commands": "^1.1.9",
     "prosemirror-history": "^1.1.3",
     "prosemirror-inputrules": "^1.1.3",
     "prosemirror-keymap": "^1.1.4",
     "prosemirror-model": "^1.14.1",
     "prosemirror-state": "^1.3.4",
-    "prosemirror-view": "^1.18.7"
-  }
+    "prosemirror-transform": "^1.6.0",
+    "prosemirror-view": "^1.18.7",
+    "tui-code-snippet": "^2.3.3"
+  },
+  "contributors": [
+    {
+      "name": "NHN Cloud FE Development Lab (original TOAST UI Editor)",
+      "url": "https://github.com/nhn/tui.editor"
+    }
+  ]
 }

@@ -1,6 +1,5 @@
 import isUndefined from 'tui-code-snippet/type/isUndefined';
 import isNull from 'tui-code-snippet/type/isNull';
-import sendHostname from 'tui-code-snippet/request/sendHostname';
 import forEachOwnProperties from 'tui-code-snippet/collection/forEachOwnProperties';
 
 import { LinkAttributeNames, LinkAttributes } from '@t/editor';
@@ -40,9 +39,13 @@ export function escapeXml(text: string) {
   return text;
 }
 
-export function sendHostName() {
-  sendHostname('editor', 'UA-129966929-1');
-}
+/**
+ * Brioche never sends usage statistics. TOAST UI Editor used to report the
+ * host name to NHN's Google Analytics; the function is kept as a no-op so
+ * existing imports keep working.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-function
+export function sendHostName() {}
 
 export function includes<T>(arr: T[], targetItem: T) {
   return arr.indexOf(targetItem) !== -1;

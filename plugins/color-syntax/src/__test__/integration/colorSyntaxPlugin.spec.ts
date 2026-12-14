@@ -1,4 +1,4 @@
-import Editor from '@toast-ui/editor';
+import Editor from 'brioche-editor';
 import colorPicker from 'tui-color-picker';
 import { oneLineTrim } from 'common-tags';
 import colorSyntaxPlugin from '@/index';
@@ -56,18 +56,19 @@ describe('colorSyntax', () => {
       );
     });
 
-    it('when setting true, GA of color picker is enabled', () => {
+    it('never enables GA of the color picker, even when the option is true', () => {
       jest.spyOn(colorPicker, 'create');
 
       editor = new Editor({
         el: container,
         previewStyle: 'vertical',
         plugins: [colorSyntaxPlugin],
+        usageStatistics: true,
       });
 
       expect(colorPicker.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          usageStatistics: true,
+          usageStatistics: false,
         })
       );
     });

@@ -1,4 +1,5 @@
 import { registerTagWhitelistIfPossible, sanitizeHTML } from '@/sanitizer/htmlSanitizer';
+import { normalizeAttrs } from './attrOrder';
 
 describe('sanitizeHTML', () => {
   it('removes unnecessary tags', () => {
@@ -100,8 +101,8 @@ describe('sanitizeHTML', () => {
         registerTagWhitelistIfPossible('iframe');
 
         expect(sanitizeHTML('<iframe src=""></iframe>')).toBe('<iframe src=""></iframe>');
-        expect(sanitizeHTML('<embed type="image/jpg" src="">')).toBe(
-          '<embed src="" type="image/jpg">'
+        expect(normalizeAttrs(sanitizeHTML('<embed type="image/jpg" src="">'))).toBe(
+          normalizeAttrs('<embed src="" type="image/jpg">')
         );
       });
 

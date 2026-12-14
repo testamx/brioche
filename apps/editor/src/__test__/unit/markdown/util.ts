@@ -1,4 +1,4 @@
-import { HTMLConvertorMap } from '@toast-ui/toastmark';
+import { HTMLConvertorMap } from 'brioche-toastmark';
 import { history } from 'prosemirror-history';
 import MarkdownEditor from '@/markdown/mdEditor';
 

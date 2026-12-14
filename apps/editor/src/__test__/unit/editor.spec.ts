@@ -2,7 +2,7 @@ import '@/i18n/en-us';
 import { oneLineTrim, stripIndents, source } from 'common-tags';
 import { Emitter } from '@t/event';
 import { EditorOptions } from '@t/editor';
-import type { OpenTagToken } from '@toast-ui/toastmark';
+import type { OpenTagToken } from 'brioche-toastmark';
 import i18n from '@/i18n/i18n';
 import Editor from '@/editor';
 import Viewer from '@/viewer';
@@ -10,6 +10,7 @@ import * as commonUtil from '@/utils/common';
 import { createHTMLrenderer } from './markdown/util';
 import { cls } from '@/utils/dom';
 import * as imageHelper from '@/helper/image';
+import { normalizeAttrs } from './attrOrder';
 
 const HEADING_CLS = `${cls('md-heading')} ${cls('md-heading1')}`;
 const DELIM_CLS = cls('md-delimiter');
@@ -750,12 +751,12 @@ describe('editor', () => {
     });
 
     describe('usageStatistics', () => {
-      it('should send request hostname in payload by default', () => {
+      it('should never send usage statistics, even when the option is true', () => {
         spyOn(commonUtil, 'sendHostName');
 
-        createEditor({ el: container });
+        createEditor({ el: container, usageStatistics: true });
 
-        expect(commonUtil.sendHostName).toHaveBeenCalled();
+        expect(commonUtil.sendHostName).not.toHaveBeenCalled();
       });
 
       it('should not send request if the option is set to false', () => {
@@ -941,7 +942,9 @@ describe('editor', () => {
           },
         });
 
-        expect(getPreviewHTML()).toBe('<p><a target="_blank" href="nhn.com">Hello</a></p>');
+        expect(normalizeAttrs(getPreviewHTML())).toBe(
+          normalizeAttrs('<p><a target="_blank" href="nhn.com">Hello</a></p>')
+        );
       });
 
       it('should render html block node regardless of the sanitizer', () => {
@@ -959,7 +962,7 @@ describe('editor', () => {
           <p>test</p>
         `;
 
-        expect(getPreviewHTML()).toBe(result);
+        expect(normalizeAttrs(getPreviewHTML())).toBe(normalizeAttrs(result));
       });
 
       it('should keep the html block node after changing the mode', () => {
