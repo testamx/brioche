@@ -599,6 +599,28 @@ describe('Convertor', () => {
       assertConverting(markdown, `${markdown}\n`);
     });
 
+    // nhn/tui.editor#2460: the whole table used to disappear
+    it('table with a line break before a list', () => {
+      const markdown = source`
+        | thead |
+        | ----- |
+        | text<br><ul><li>bullet</li></ul> |
+        | text<br><ol><li>ordered</li></ol> |
+        | text<br><ul><li class="task-list-item" data-task>task</li></ul> |
+        | <ul><li>bullet<br></li></ul> |
+      `;
+      const expected = source`
+        | thead |
+        | ----- |
+        | text<ul><li>bullet</li></ul> |
+        | text<ol><li>ordered</li></ol> |
+        | text<ul><li class="task-list-item" data-task>task</li></ul> |
+        | <ul><li>bullet</li></ul> |
+      `;
+
+      assertConverting(markdown, `${expected}\n`);
+    });
+
     it('table with unmatched html list', () => {
       const markdown = source`
         | thead |

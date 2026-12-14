@@ -34,6 +34,14 @@ function isSoftbreak(mdNode: MdNode | null) {
   return mdNode?.type === 'softbreak';
 }
 
+// A <br> before a list in a table cell has already closed the paragraph, so closing
+// unconditionally would close the table cell instead and drop the table (nhn/tui.editor#2460).
+function closeParagraphIfOpen(state: ToWwConvertorState) {
+  if (state.top().type === state.schema.nodes.paragraph) {
+    state.closeNode();
+  }
+}
+
 function isListNode({ type, literal }: MdNode) {
   const matched = type === 'htmlInline' && literal!.match(reHTMLTag);
 
@@ -213,7 +221,7 @@ const convertors: HTMLToWwConvertorMap = {
 
       if (openTagName) {
         if (node.prev && !isListNode(node.prev)) {
-          state.closeNode();
+          closeParagraphIfOpen(state);
         }
 
         state.openNode(list, { rawHTML: openTagName });
@@ -236,7 +244,7 @@ const convertors: HTMLToWwConvertorMap = {
         const attrs = getListItemAttrs(node);
 
         if (node.prev && !isListNode(node.prev)) {
-          state.closeNode();
+          closeParagraphIfOpen(state);
         }
 
         state.openNode(listItem, { rawHTML: openTagName, ...attrs });
@@ -246,7 +254,7 @@ const convertors: HTMLToWwConvertorMap = {
         }
       } else {
         if (node.prev && !isListNode(node.prev)) {
-          state.closeNode();
+          closeParagraphIfOpen(state);
         }
 
         state.closeNode();
