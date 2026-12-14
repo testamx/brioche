@@ -37,7 +37,7 @@ import { ToastMark } from 'brioche-toastmark';
 import { WwToDOMAdaptor } from './wysiwyg/adaptor/wwToDOMAdaptor';
 import { ScrollSync } from './markdown/scroll/scrollSync';
 import { addDefaultImageBlobHook } from './helper/image';
-import { setWidgetRules } from './widget/rules';
+import { setWidgetRules, unwrapWidgetSyntax } from './widget/rules';
 import { cls, removeProseMirrorHackNodes, replaceBRWithEmptyBlock } from './utils/dom';
 import { sanitizeHTML } from './sanitizer/htmlSanitizer';
 import { createHTMLSchemaMap } from './wysiwyg/nodes/html';
@@ -486,7 +486,12 @@ class ToastUIEditorCore {
       return this.mdEditor.getMarkdown();
     }
 
-    return this.convertor.toMarkdownText(this.wwEditor.getModel());
+    // '$$widgetN ...$$' is internal syntax: unwrap it like the markdown editor does (nhn/tui.editor#2663)
+    return this.convertor
+      .toMarkdownText(this.wwEditor.getModel())
+      .split('\n')
+      .map((lineText: string) => unwrapWidgetSyntax(lineText))
+      .join('\n');
   }
 
   /**

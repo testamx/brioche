@@ -62,6 +62,21 @@ describe('editor', () => {
       document.body.removeChild(container);
     });
 
+    // nhn/tui.editor#2663
+    it('getMarkdown() returns the same text for widget nodes in both modes', () => {
+      editor.setMarkdown('Hi @foo and @bar');
+      const markdown = editor.getMarkdown();
+
+      editor.changeMode('wysiwyg');
+
+      expect(markdown).toBe('Hi @foo and @bar');
+      expect(editor.getMarkdown()).toBe('Hi @foo and @bar');
+
+      editor.changeMode('markdown');
+
+      expect(editor.getMarkdown()).toBe('Hi @foo and @bar');
+    });
+
     describe('convertPosToMatchEditorMode', () => {
       const mdPos: [number, number] = [2, 1];
       const wwPos = 14;
