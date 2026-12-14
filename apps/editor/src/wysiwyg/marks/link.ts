@@ -69,11 +69,23 @@ export class Link extends Mark {
       if (from && to && linkUrl) {
         const attrs = { linkUrl };
         const mark = schema.mark('link', attrs);
+        const { $from, $to } = selection;
+        // If the user changed the text of the selection in the link popup, use the new text and
+        // keep the marks of the selection, e.g. bold (nhn/tui.editor#3260).
+        const replacesSelectedText =
+          !empty &&
+          linkText &&
+          linkText !== state.doc.textBetween(from, to) &&
+          $from.sameParent($to);
 
         if (empty && linkText) {
           const node = createTextNode(schema, linkText, mark);
 
           tr.replaceRangeWith(from, to, node);
+        } else if (replacesSelectedText) {
+          const marks = mark.addToSet($from.marksAcross($to) || []);
+
+          tr.replaceRangeWith(from, to, createTextNode(schema, linkText, marks));
         } else {
           tr.addMark(from, to, mark);
         }

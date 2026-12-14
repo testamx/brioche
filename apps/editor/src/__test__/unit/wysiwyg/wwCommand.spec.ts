@@ -568,6 +568,33 @@ describe('wysiwyg commands', () => {
       expect(wwe.getHTML()).toBe(expected);
     });
 
+    // nhn/tui.editor#3260
+    it('should replace the selected text with the link text when they differ', () => {
+      setContent('<p>This is an example of a text link</p>');
+      wwe.setSelection(30, 34);
+
+      cmd.exec('addLink', {
+        linkUrl: 'https://example.com',
+        linkText: 'new hyperlink',
+      });
+
+      expect(wwe.getHTML()).toBe(
+        '<p>This is an example of a text <a href="https://example.com">new hyperlink</a></p>'
+      );
+    });
+
+    it('should keep the marks of the selected text when replacing it', () => {
+      setContent('<p>foo <strong>bar</strong> baz</p>');
+      wwe.setSelection(5, 8);
+
+      cmd.exec('addLink', {
+        linkUrl: '#',
+        linkText: 'qux',
+      });
+
+      expect(wwe.getHTML()).toBe('<p>foo <strong><a href="#">qux</a></strong> baz</p>');
+    });
+
     it('should not decode url which is already encoded', () => {
       cmd.exec('addLink', {
         linkUrl: 'https://firebasestorage.googleapis.com/links%2Fimage.png?alt=media',
