@@ -1,4 +1,6 @@
-# 🥐 Brioche Editor
+<p align="center"><img src="assets/brioche-logo.png" alt="Brioche" width="160"></p>
+
+<h1 align="center">Brioche Editor</h1>
 
 **The maintained, drop-in successor to [TOAST UI Editor](https://github.com/nhn/tui.editor).**
 Markdown + WYSIWYG editor, GFM and CommonMark compliant, with security fixes, React 19 and Vue 3 support.
