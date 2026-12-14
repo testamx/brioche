@@ -1,324 +1,91 @@
-# TOAST UI Editor for Vue
+# 🥐 Brioche Editor for Vue 3
 
-> **⚠️ This project is no longer maintained.**
->
-> TOAST UI Editor is deprecated, and this repository is archived. No new features or bug fixes will be released.
-
-> This is [Vue](https://vuejs.org/) component wrapping [TOAST UI Editor](https://github.com/nhn/tui.editor/tree/master/apps/editor).
+> Vue 3 component wrapping [Brioche Editor](https://github.com/testamx/brioche/tree/master/apps/editor), the maintained successor to TOAST UI Editor.
 
 [![npm version](https://img.shields.io/npm/v/brioche-editor-vue.svg)](https://www.npmjs.com/package/brioche-editor-vue)
 
-## 🚩 Table of Contents
+It keeps the component names, props, events, `invoke()` and `getRootElement()` of `@toast-ui/vue-editor`, and adds `v-model` and `getInstance()`. Vue 2 is not supported (it reached end of life in 2023).
 
-- [Collect Statistics on the Use of Open Source](#collect-statistics-on-the-use-of-open-source)
-- [Install](#-install)
-- [Editor Usage](#-editor-usage)
-- [Viewer Usage](#-viewer-usage)
-
-## Collect Statistics on the Use of Open Source
-
-Vue Wrapper of TOAST UI Editor applies Google Analytics (GA) to collect statistics on the use of open source, in order to identify how widely TOAST UI Editor is used throughout the world. It also serves as important index to determine the future course of projects. location.hostname (e.g. ui.toast.com) is to be collected and the sole purpose is nothing but to measure statistics on the usage. To disable GA, use the following `usageStatistics` options when declare Vue Wrapper component.
-
-```js
-const options = {
-  ...
-  usageStatistics: false
-}
-```
-
-## 💾 Install
-
-### Using npm
+## Install
 
 ```sh
-npm install --save brioche-editor-vue
+npm install brioche-editor-vue brioche-editor
 ```
 
-## 📝 Editor Usage
+## Editor
 
-### Import
-
-You can use Toast UI Editor for Vue as a ECMAScript module or a CommonJS module. As this module does not contain CSS files, you should import `toastui-editor.css` from `brioche-editor` in the script.
-
-- ES Modules
-
-```js
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Editor } from 'brioche-editor-vue';
 import 'brioche-editor/dist/toastui-editor.css';
 
-import { Editor } from 'brioche-editor-vue';
-```
+const content = ref('# Hello Brioche');
+const editorRef = ref(null);
 
-- CommonJS
+function toHTML() {
+  return editorRef.value.invoke('getHTML');
+}
+</script>
 
-```js
-require('brioche-editor/dist/toastui-editor.css');
-
-const { Editor } = require('brioche-editor-vue');
-```
-
-### Creating Component
-
-First implement `<editor/>` in the template.
-
-```html
 <template>
-  <editor />
+  <Editor
+    ref="editorRef"
+    v-model="content"
+    height="500px"
+    initial-edit-type="markdown"
+    preview-style="vertical"
+    :options="{ hideModeSwitch: false }"
+    @change="() => {}"
+  />
 </template>
-```
-
-And then add `Editor` to the `components` in your component or Vue instance like this:
-
-```js
-import 'brioche-editor/dist/toastui-editor.css';
-
-import { Editor } from 'brioche-editor-vue';
-
-export default {
-  components: {
-    editor: Editor
-  }
-};
-```
-
-or
-
-```js
-import 'brioche-editor/dist/toastui-editor.css';
-
-import { Editor } from 'brioche-editor-vue';
-
-new Vue({
-  el: '#app',
-  components: {
-    editor: Editor
-  }
-});
 ```
 
 ### Props
 
-| Name            | Type   | Default                    | Description                                               |
-| --------------- | ------ | -------------------------- | --------------------------------------------------------- |
-| initialValue    | String | ''                         | Editor's initial value       .                             |
-| initialEditType | String | 'markdown'                 | Initial editor type (markdown, wysiwyg).                   |
-| options         | Object | following `defaultOptions` | Options of tui.editor. This is for initailize tui.editor. |
-| height          | String | '300px'                    | This prop can control the height of the editor.           |
-| previewStyle          | String | 'vertical'           | Markdown editor's preview style (tab, vertical).           |
-
-```js
-const defaultOptions = {
-  minHeight: '200px',
-  language: 'en-US',
-  useCommandShortcut: true,
-  usageStatistics: true,
-  hideModeSwitch: false,
-  toolbarItems: [
-    ['heading', 'bold', 'italic', 'strike'],
-    ['hr', 'quote'],
-    ['ul', 'ol', 'task', 'indent', 'outdent'],
-    ['table', 'image', 'link'],
-    ['code', 'codeblock'],
-    ['scrollSync'],
-  ]
-};
-```
-
-```html
-<template>
-  <editor
-    :initialValue="editorText"
-    :options="editorOptions"
-    height="500px"
-    initialEditType="wysiwyg"
-    previewStyle="vertical"
-  />
-</template>
-<script>
-  import 'brioche-editor/dist/toastui-editor.css';
-
-  import { Editor } from 'brioche-editor-vue';
-
-  export default {
-    components: {
-      editor: Editor
-    },
-    data() {
-      return {
-        editorText: 'This is initialValue.',
-        editorOptions: {
-          hideModeSwitch: true
-        }
-      };
-    }
-  };
-</script>
-```
-
-### Instance Methods
-
-If you want to more manipulate the Editor, you can use `invoke` method to call the method of toastui.editor. For more information of method, see [instance methods of TOAST UI Editor](https://nhn.github.io/tui.editor/latest/ToastUIEditor#addHook).
-
-First, you need to assign `ref` attribute of `<editor/>` and then you can use `invoke` method through `this.$refs` like this:
-
-```html
-<template>
-  <editor ref="toastuiEditor" />
-</template>
-<script>
-  import 'brioche-editor/dist/toastui-editor.css';
-
-  import { Editor } from 'brioche-editor-vue';
-
-  export default {
-    components: {
-      editor: Editor
-    },
-    methods: {
-      scroll() {
-        this.$refs.toastuiEditor.invoke('setScrollTop', 10);
-      },
-      moveTop() {
-        this.$refs.toastuiEditor.invoke('moveCursorToStart');
-      },
-      getHTML() {
-        let html = this.$refs.toastuiEditor.invoke('getHTML');
-      }
-    }
-  };
-</script>
-```
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `modelValue` (`v-model`) | `string` | — | Markdown content, kept in sync both ways |
+| `initialValue` | `string` | `''` | Ignored when `v-model` is used |
+| `initialEditType` | `'markdown' \| 'wysiwyg'` | `'markdown'` | |
+| `previewStyle` | `'tab' \| 'vertical'` | `'vertical'` | Reactive |
+| `height` | `string` | `'300px'` | Reactive |
+| `options` | `object` | `{}` | Any other [editor option](https://github.com/testamx/brioche/tree/master/apps/editor#-usage) |
 
 ### Events
 
-- load : It would be emitted when editor fully load
-- change : It would be emitted when content changed
-- caretChange : It would be emitted when format change by cursor position
-- focus : It would be emitted when editor get focus
-- blur : It would be emitted when editor loose focus
+`load`, `change`, `caretChange`, `focus`, `blur`, `keydown`, `keyup`, `beforePreviewRender`, `beforeConvertWysiwygToMarkdown`, plus `update:modelValue`.
 
-```html
-<template>
-  <editor
-    @load="onEditorLoad"
-    @focus="onEditorFocus"
-    @blur="onEditorBlur"
-    @change="onEditorChange"
-    @caretChange="onEditorCaretChange"
-  />
-</template>
-<script>
-  import { Editor } from 'brioche-editor-vue';
+### Methods (via template ref)
 
-  export default {
-    components: {
-      editor: Editor
-    },
-    methods: {
-      onEditorLoad() {
-        // implement your code
-      },
-      onEditorFocus() {
-        // implement your code
-      },
-      onEditorBlur() {
-        // implement your code
-      },
-      onEditorChange() {
-        // implement your code
-      },
-      onEditorCaretChange() {
-        // implement your code
-      }
-    }
-  };
+- `invoke(methodName, ...args)`: calls any editor method, e.g. `invoke('getHTML')`
+- `getInstance()`: the editor instance
+- `getRootElement()`: the root DOM element
+
+## Viewer
+
+```vue
+<script setup>
+import { Viewer } from 'brioche-editor-vue';
+import 'brioche-editor/dist/toastui-editor-viewer.css';
 </script>
-```
 
-## 📃 Viewer Usage
-
-### Import
-
-- ES Modules
-
-```js
-import 'brioche-editor/dist/toastui-editor-viewer.css';
-
-import { Viewer } from 'brioche-editor-vue';
-```
-
-- CommonJS
-
-```js
-require('brioche-editor/dist/toastui-editor-viewer.css');
-
-const { Viewer } = require('brioche-editor-vue');
-```
-
-### Creating Component
-
-First implement `<viewer />` in the template.
-
-```html
 <template>
-  <viewer />
+  <Viewer initial-value="# Read only" height="300px" />
 </template>
 ```
 
-And then add `Viewer` to the `components` in your component or Vue instance like this:
+## Migrating from `@toast-ui/vue-editor`
 
-```js
-import 'brioche-editor/dist/toastui-editor-viewer.css';
-
-import { Viewer } from 'brioche-editor-vue';
-
-export default {
-  components: {
-    viewer: Viewer
-  }
-};
+```diff
+- import '@toast-ui/editor/dist/toastui-editor.css';
+- import { Editor } from '@toast-ui/vue-editor';
++ import 'brioche-editor/dist/toastui-editor.css';
++ import { Editor } from 'brioche-editor-vue';
 ```
 
-or
+The `destroyed` hook became `onBeforeUnmount`: the editor is cleaned up automatically when the component unmounts.
 
-```js
-import 'brioche-editor/dist/toastui-editor-viewer.css';
+## License
 
-import { Viewer } from 'brioche-editor-vue';
-
-new Vue({
-  el: '#app',
-  components: {
-    viewer: Viewer
-  }
-});
-```
-
-### Props
-
-| Name         | Type   | Default | Description                                     |
-| ------------ | ------ | ------- | ----------------------------------------------- |
-| initialValue | String | ''      | Viewer's initial value                          |
-| height       | String | '300px' | This prop can control the height of the viewer. |
-| options      | Object | above `defaultOptions` | Options of tui.editor. This is for initailize tui.editor. |
-
-```html
-<template>
-  <viewer :initialValue="viewerText" height="500px" />
-</template>
-<script>
-  import 'brioche-editor/dist/toastui-editor-viewer.css';
-
-  import { Viewer } from 'brioche-editor-vue';
-
-  export default {
-    components: {
-      viewer: Viewer
-    },
-    data() {
-      return {
-        viewerText: '# This is Viewer.\n Hello World.'
-      };
-    }
-  };
-</script>
-```
+[MIT](https://github.com/testamx/brioche/blob/master/LICENSE)

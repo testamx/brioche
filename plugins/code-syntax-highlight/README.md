@@ -1,10 +1,6 @@
-# TOAST UI Editor : Code Syntax Highlight Plugin
+# 🥐 Brioche Editor: Code Syntax Highlight Plugin
 
-> **⚠️ This project is no longer maintained.**
->
-> TOAST UI Editor is deprecated, and this repository is archived. No new features or bug fixes will be released.
-
-> This is a plugin of [TOAST UI Editor](https://github.com/nhn/tui.editor/tree/master/apps/editor) to highlight code syntax.
+> This is a plugin of [Brioche Editor](https://github.com/testamx/brioche/tree/master/apps/editor) to highlight code syntax.
 
 [![npm version](https://img.shields.io/npm/v/brioche-editor-plugin-code-syntax-highlight.svg)](https://www.npmjs.com/package/brioche-editor-plugin-code-syntax-highlight)
 
@@ -14,7 +10,6 @@
 
 - [Bundle File Structure](#-bundle-file-structure)
 - [Usage npm](#-usage-npm)
-- [Usage CDN](#-usage-cdn)
 
 ## 📁 Bundle File Structure
 
@@ -24,33 +19,18 @@
 
 ```
 - node_modules/
-  - @toast-ui/
-    - editor-plugin-code-syntax-highlight/
+  - brioche-editor-plugin-code-syntax-highlight/
       - dist/
         - toastui-editor-plugin-code-syntax-highlight-all.js
         - toastui-editor-plugin-code-syntax-highlight.js
         - toastui-editor-plugin-code-syntax-highlight.css
 ```
 
-### Files Distributed on CDN
-
-```
-- uicdn.toast.com/
-  - editor-plugin-code-syntax-highlight/
-    - latest/
-      - toastui-editor-plugin-code-syntax-highlight.js
-      - toastui-editor-plugin-code-syntax-highlight.min.js
-      - toastui-editor-plugin-code-syntax-highlight-all.js
-      - toastui-editor-plugin-code-syntax-highlight-all.min.js
-      - toastui-editor-plugin-code-syntax-highlight.css
-      - toastui-editor-plugin-code-syntax-highlight.min.css
-```
-
 ## 📦 Usage npm
 
-To use the plugin, [`brioche-editor`](https://github.com/nhn/tui.editor/tree/master/apps/editor) must be installed.
+To use the plugin, [`brioche-editor`](https://github.com/testamx/brioche/tree/master/apps/editor) must be installed.
 
-> Ref. [Getting Started](https://github.com/nhn/tui.editor/blob/master/docs/en/getting-started.md)
+> Ref. [Getting Started](https://github.com/testamx/brioche/blob/master/docs/en/getting-started.md)
 
 ### Install
 
@@ -99,7 +79,6 @@ import 'brioche-editor-plugin-code-syntax-highlight/dist/toastui-editor-plugin-c
 import Editor from 'brioche-editor';
 import codeSyntaxHighlight from 'brioche-editor-plugin-code-syntax-highlight/dist/toastui-editor-plugin-code-syntax-highlight-all.js';
 
-
 const editor = new Editor({
   // ...
   plugins: [codeSyntaxHighlight]
@@ -145,7 +124,6 @@ import Prism from 'prismjs';
 import Viewer from 'brioche-editor/dist/toastui-editor-viewer';
 import codeSyntaxHighlight from 'brioche-editor-plugin-code-syntax-highlight';
 
-
 const viewer = new Viewer({
   // ...
   plugins: [[codeSyntaxHighlight, { highlighter: Prism }]]
@@ -169,146 +147,5 @@ const viewer = Editor.factory({
   // ...
   viewer: true,
   plugins: [[codeSyntaxHighlight, { highlighter: Prism }]]
-});
-```
-
-## 🗂 Usage CDN
-
-### Include Files
-
-To use the plugin, the CDN files(CSS, Script) of `brioche-editor` must be included.
-
-### Create Instance
-
-#### Basic
-
-First, include the editor file. And include the plugin file as needed. If you want to include all language files provided by `prismjs`, see the first title(_Include All Languages_). If you want to register and use only the languages ​​you need, see the second title(_Include Only Languages ​​You Need_).
-
-##### Include All Languages
-
-By including the **all** version of the plugin, all languages ​​of `prismjs` are available in the code block.
-
-```html
-...
-<head>
-  ...
-  <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/themes/prism.min.css"
-  />
-  <link
-    rel="stylesheet"
-    href="https://uicdn.toast.com/editor-plugin-code-syntax-highlight/latest/toastui-editor-plugin-code-syntax-highlight.min.css"
-  />
-  ...
-</head>
-<body>
-  ...
-  <!-- Editor -->
-  <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
-  <!-- Editor's Plugin -->
-  <script src="https://uicdn.toast.com/editor-plugin-code-syntax-highlight/latest/toastui-editor-plugin-code-syntax-highlight-all.min.js"></script>
-  ...
-</body>
-...
-```
-
-```js
-const { Editor } = toastui;
-const { codeSyntaxHighlight } = Editor.plugin;
-
-const instance = new Editor({
-  // ...
-  plugins: [codeSyntaxHighlight]
-});
-```
-
-##### Include Only Languages ​​You Need
-
-If you include the **normal** version of the plugin, only the languages ​​you need are available. At this time, you should also include the language files of `prismjs`, and if you only include it, the languages ​​available to the plugin are registered.
-
-> Note : The CDN provided by `prismjs` contains several language files. If you want to add other language files, you can use [cdnjs](https://cdnjs.com/libraries/prism) to add each language file or upload a file containing only the language you need on [this page](https://prismjs.com/download.html).
-
-```html
-...
-<head>
-  ...
-  <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/themes/prism.min.css"
-  />
-  <link
-    rel="stylesheet"
-    href="https://uicdn.toast.com/editor-plugin-code-syntax-highlight/latest/toastui-editor-plugin-code-syntax-highlight.min.css"
-  />
-  ...
-</head>
-<body>
-  ...
-  <!-- Editor -->
-  <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
-  <!-- prismjs Languages -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/components/prism-clojure.min.js"></script>
-  <!-- Editor's Plugin -->
-  <script src="https://uicdn.toast.com/editor-plugin-code-syntax-highlight/latest/toastui-editor-plugin-code-syntax-highlight.min.js"></script>
-  ...
-</body>
-...
-```
-
-#### With Viewer
-
-The way to include the plugin and the language files of `prismjs` is the same as above.
-
-##### Use Option of Editor
-
-```js
-const { Editor } = tosatui;
-const { codeSyntaxHighlight } = Editor.plugin;
-
-const editor = Editor.factory({
-  // ...
-  plugins: [codeSyntaxHighlight],
-  viewer: true
-});
-```
-
-##### Use Viewer
-
-Include the Viewer file instead of the Editor.
-
-```html
-...
-<head>
-  ...
-  <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/themes/prism.min.css"
-  />
-  <link
-    rel="stylesheet"
-    href="https://uicdn.toast.com/editor-plugin-code-syntax-highlight/latest/toastui-editor-plugin-code-syntax-highlight.min.css"
-  />
-  ...
-</head>
-<body>
-  ...
-  <!-- Viewer -->
-  <script src="https://uicdn.toast.com/editor/latest/toastui-editor-viewer.min.js"></script>
-  <!-- Viewer's Plugin -->
-  <script src="https://uicdn.toast.com/editor-plugin-code-syntax-highlight/latest/toastui-editor-plugin-code-syntax-highlight-all.min.js"></script>
-  ...
-</body>
-...
-```
-
-```js
-const Viewer = toastui.Editor;
-const { codeSyntaxHighlight } = Viewer.plugin;
-
-const viewer = new Viewer({
-  // ...
-  plugins: [codeSyntaxHighlight]
 });
 ```

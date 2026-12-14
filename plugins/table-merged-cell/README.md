@@ -1,10 +1,6 @@
-# TOAST UI Editor : Table Merged Cell Plugin
+# 🥐 Brioche Editor: Table Merged Cell Plugin
 
-> **⚠️ This project is no longer maintained.**
->
-> TOAST UI Editor is deprecated, and this repository is archived. No new features or bug fixes will be released.
-
-> This is a plugin of [TOAST UI Editor](https://github.com/nhn/tui.editor/tree/master/apps/editor) to merge table columns.
+> This is a plugin of [Brioche Editor](https://github.com/testamx/brioche/tree/master/apps/editor) to merge table columns.
 
 [![npm version](https://img.shields.io/npm/v/brioche-editor-plugin-table-merged-cell.svg)](https://www.npmjs.com/package/brioche-editor-plugin-table-merged-cell)
 
@@ -14,7 +10,6 @@
 
 - [Bundle File Structure](#-bundle-file-structure)
 - [Usage npm](#-usage-npm)
-- [Usage CDN](#-usage-cdn)
 
 ## 📁 Bundle File Structure
 
@@ -22,32 +17,17 @@
 
 ```
 - node_modules/
-  - @toast-ui/
-    - editor-plugin-table-merged-cell/
+  - brioche-editor-plugin-table-merged-cell/
       - dist/
         - toastui-editor-plugin-table-merged-cell.js
         - toastui-editor-plugin-table-merged-cell.css
 ```
 
-### Files Distributed on CDN
-
-The bundle files include all dependencies of this plugin.
-
-```
-- uicdn.toast.com/
-  - editor-plugin-table-merged-cell/
-    - latest/
-      - toastui-editor-plugin-table-merged-cell.js
-      - toastui-editor-plugin-table-merged-cell.min.js
-      - toastui-editor-plugin-table-merged-cell.css
-      - toastui-editor-plugin-table-merged-cell.min.css
-```
-
 ## 📦 Usage npm
 
-To use the plugin, [`brioche-editor`](https://github.com/nhn/tui.editor/tree/master/apps/editor) must be installed.
+To use the plugin, [`brioche-editor`](https://github.com/testamx/brioche/tree/master/apps/editor) must be installed.
 
-> Ref. [Getting Started](https://github.com/nhn/tui.editor/blob/master/docs/en/getting-started.md)
+> Ref. [Getting Started](https://github.com/testamx/brioche/blob/master/docs/en/getting-started.md)
 
 ### Install
 
@@ -110,72 +90,6 @@ import 'brioche-editor-plugin-table-merged-cell/dist/toastui-editor-plugin-table
 
 import Editor from 'brioche-editor';
 import tableMergedCell from 'brioche-editor-plugin-table-merged-cell';
-
-const viewer = Editor.factory({
-  // ...
-  plugins: [tableMergedCell],
-  viewer: true
-});
-```
-
-## 🗂 Usage CDN
-
-To use the plugin, the CDN files(CSS, Script) of `brioche-editor` must be included.
-
-### Include Files
-
-```html
-...
-<head>
-  ...
-  <link
-    rel="stylesheet"
-    href="https://uicdn.toast.com/editor-plugin-table-merged-cell/latest/toastui-editor-plugin-table-merged-cell.min.css"
-  />
-  ...
-</head>
-<body>
-  ...
-  <!-- Editor -->
-  <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
-  <!-- Editor's Plugin -->
-  <script src="https://uicdn.toast.com/editor-plugin-table-merged-cell/latest/toastui-editor-plugin-table-merged-cell.min.js"></script>
-  ...
-</body>
-...
-```
-
-### Create Instance
-
-#### Basic
-
-```js
-const { Editor } = toastui;
-const { tableMergedCell } = Editor.plugin;
-
-const editor = new Editor({
-  // ...
-  plugins: [tableMergedCell]
-});
-```
-
-#### With Viewer
-
-```js
-const Viewer = toastui.Editor;
-const { tableMergedCell } = Viewer.plugin;
-
-const viewer = new Viewer({
-  // ...
-  plugins: [tableMergedCell]
-});
-```
-
-or
-
-```js
-const { Editor } = toastui;
-const { tableMergedCell } = Editor.plugin;
 
 const viewer = Editor.factory({
   // ...

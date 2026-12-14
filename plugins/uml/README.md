@@ -1,10 +1,6 @@
-# TOAST UI Editor : UML Plugin
+# 🥐 Brioche Editor: UML Plugin
 
-> **⚠️ This project is no longer maintained.**
->
-> TOAST UI Editor is deprecated, and this repository is archived. No new features or bug fixes will be released.
-
-> This is a plugin of [TOAST UI Editor](https://github.com/nhn/tui.editor/tree/master/apps/editor) to render UML.
+> This is a plugin of [Brioche Editor](https://github.com/testamx/brioche/tree/master/apps/editor) to render UML.
 
 [![npm version](https://img.shields.io/npm/v/brioche-editor-plugin-uml.svg)](https://www.npmjs.com/package/brioche-editor-plugin-uml)
 
@@ -14,7 +10,6 @@
 
 - [Bundle File Structure](#-bundle-file-structure)
 - [Usage npm](#-usage-npm)
-- [Usage CDN](#-usage-cdn)
 
 ## 📁 Bundle File Structure
 
@@ -22,29 +17,16 @@
 
 ```
 - node_modules/
-  - @toast-ui/
-    - editor-plugin-uml/
+  - brioche-editor-plugin-uml/
       - dist/
         - toastui-editor-plugin-uml.js
 ```
 
-### Files Distributed on CDN
-
-The bundle files include all dependencies of this plugin.
-
-```
-- uicdn.toast.com/
-  - editor-plugin-uml/
-    - latest/
-      - toastui-editor-plugin-uml.js
-      - toastui-editor-plugin-uml.min.js
-```
-
 ## 📦 Usage npm
 
-To use the plugin, [`brioche-editor`](https://github.com/nhn/tui.editor/tree/master/apps/editor) must be installed.
+To use the plugin, [`brioche-editor`](https://github.com/testamx/brioche/tree/master/apps/editor) must be installed.
 
-> Ref. [Getting Started](https://github.com/nhn/tui.editor/blob/master/docs/en/getting-started.md)
+> Ref. [Getting Started](https://github.com/testamx/brioche/blob/master/docs/en/getting-started.md)
 
 ### Install
 
@@ -102,89 +84,5 @@ const viewer = Editor.factory({
   // ...
   plugins: [uml],
   viewer: true
-});
-```
-
-## 🗂 Usage CDN
-
-To use the plugin, the CDN files(CSS, Script) of `brioche-editor` must be included.
-
-### Include Files
-
-```html
-...
-<body>
-  ...
-  <!-- Editor -->
-  <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
-  <!-- Editor's Plugin -->
-  <script src="https://uicdn.toast.com/editor-plugin-uml/latest/toastui-editor-plugin-uml.min.js"></script>
-  ...
-</body>
-...
-```
-
-### Create Instance
-
-#### Basic
-
-```js
-const { Editor } = toastui;
-const { uml } = Editor.plugin;
-
-const editor = new Editor({
-  // ...
-  plugins: [uml]
-});
-```
-
-#### With Viewer
-
-```js
-const Viewer = toastui.Editor;
-const { uml } = Viewer.plugin;
-
-const viewer = new Viewer({
-  // ...
-  plugins: [uml]
-});
-```
-
-or
-
-```js
-const { Editor } = toastui;
-const { uml } = Editor.plugin;
-
-const viewer = Editor.factory({
-  // ...
-  plugins: [uml],
-  viewer: true
-});
-```
-
-### [Optional] Use Plugin with Options
-
-The `uml` plugin can set options when used. Just add the plugin function and options related to the plugin to the array(`[pluginFn, pluginOptions]`) and push them to the `plugins` option of the editor.
-
-The following option is available in the `uml` plugin.
-
-| Name          | Type     | Default Value                             | Description               |
-| ------------- | -------- | ----------------------------------------- | ------------------------- |
-| `rendererURL` | `string` | `'http://www.plantuml.com/plantuml/png/'` | URL of plant uml renderer |
-
-```js
-// ...
-
-import Editor from 'brioche-editor';
-import uml from 'brioche-editor-plugin-uml';
-
-const umlOptions = {
-  rendererURL: // ...
-};
-
-const editor = new Editor({
-  // ...
-  plugins: [[uml, umlOptions]]
 });
 ```

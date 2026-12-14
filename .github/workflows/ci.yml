@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build all packages (parser, editor, wrappers, plugins)
+        run: npm run build:brioche
+      - name: Test
+        run: npm run test:all
+      - name: Type check
+        run: |
+          npx tsc --noEmit -p apps/editor
+          npx tsc --noEmit -p apps/react-editor
+
+  # The promise to users: installing brioche-editor brings no known vulnerability.
+  audit-published-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build -w brioche-toastmark && npm run build -w brioche-editor
+      - name: Install the packed editor in a clean project and audit it
+        run: |
+          npm pack -w brioche-editor --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
+          npm init -y > /dev/null
+          npm install "$RUNNER_TEMP"/brioche-editor-*.tgz --ignore-scripts
+          npm audit --omit=dev

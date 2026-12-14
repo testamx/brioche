@@ -46,7 +46,11 @@
     "dist/theme",
     "dist/esm",
     "dist/i18n",
-    "types"
+    "types",
+    "dist/cdn/*.min.js",
+    "dist/cdn/*.min.css",
+    "dist/cdn/theme",
+    "dist/cdn/i18n"
   ],
   "author": "Brioche contributors",
   "license": "MIT",

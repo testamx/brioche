@@ -69,7 +69,7 @@
   },
   "scripts": {
     "lint:all": "lerna run --stream lint",
-    "test:all": "jest",
+    "test:all": "jest --ci",
     "test:types:all": "lerna run --stream test:types",
     "build:all": "lerna run --stream build",
     "lint": "node ./scripts/pkg-script.js --script lint --type $type",
@@ -81,7 +81,8 @@
     "build": "node ./scripts/pkg-script.js --script build --type $type",
     "doc:dev": "node ./scripts/pkg-script.js --script doc:dev --type editor",
     "doc": "node ./scripts/pkg-script.js --script doc --type editor",
-    "publish:cdn": "node ./scripts/publish-cdn.js"
+    "publish:cdn": "node ./scripts/publish-cdn.js",
+    "build:brioche": "npm run build -w brioche-toastmark && npm run build -w brioche-editor && npm run build -w brioche-editor-react && npm run build -w brioche-editor-vue && npm run build -w brioche-editor-plugin-chart && npm run build -w brioche-editor-plugin-code-syntax-highlight && npm run build -w brioche-editor-plugin-color-syntax && npm run build -w brioche-editor-plugin-table-merged-cell && npm run build -w brioche-editor-plugin-uml"
   },
   "workspaces": [
     "apps/*",

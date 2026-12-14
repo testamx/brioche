@@ -1,51 +1,33 @@
-# ![TOAST UI Editor](https://uicdn.toast.com/toastui/img/tui-editor-bi.png)
-
-> **⚠️ This project is no longer maintained.**
->
-> TOAST UI Editor is deprecated, and this repository is archived. No new features or bug fixes will be released.
+# 🥐 Brioche Editor
 
 [![npm](https://img.shields.io/npm/v/brioche-editor.svg)](https://www.npmjs.com/package/brioche-editor)
 
 ## 🚩 Table of Contents
 
-- [Collect Statistics on the Use of Open Source](#Collect-statistics-on-the-use-of-open-source)
 - [Documents](#-documents)
 - [Install](#-install)
 - [Usage](#-usage)
 - [Tutorials](#-tutorials)
 
-## Collect Statistics on the Use of Open Source
-
-TOAST UI products apply Google Analytics (GA) to collect statistics on the use of open source, in order to identify how widely TOAST UI Editor is used throughout the world. It also serves as important index to determine the future course of projects. `location.hostname` (e.g. ui.toast.com) is to be collected and the sole purpose is nothing but to measure statistics on the usage.
-
-To disable GA, use the following `usageStatistics` option when creating the instance.
-
-```js
-const options = {
-  // ...
-  usageStatistics: false
-};
-
-const editor = new Editor(options);
-```
+> Brioche never sends usage statistics. TOAST UI Editor reported your host name to Google Analytics by default; that code is gone.
 
 ## 📙 Documents
 
-- [Getting Started](https://github.com/nhn/tui.editor/blob/master/docs/en/getting-started.md)
-- [APIs](https://nhn.github.io/tui.editor/latest/)
+- [Getting Started](https://github.com/testamx/brioche/blob/master/docs/en/getting-started.md)
+- [APIs](https://nhn.github.io/tui.editor/latest/) (original TOAST UI Editor API reference; the API is unchanged)
 - v3.0 Migration Guide
-  - [English](https://github.com/nhn/tui.editor/blob/master/docs/v3.0-migration-guide.md)
-  - [한국어](https://github.com/nhn/tui.editor/blob/master/docs/v3.0-migration-guide-ko.md)
+  - [English](https://github.com/testamx/brioche/blob/master/docs/v3.0-migration-guide.md)
+  - [한국어](https://github.com/testamx/brioche/blob/master/docs/v3.0-migration-guide-ko.md)
 
-You can also see the older versions of API page on the [releases page](https://github.com/nhn/tui.editor/releases).
+Releases before the fork are on the [TOAST UI Editor releases page](https://github.com/nhn/tui.editor/releases).
 
 ## 💾 Install
 
-TOAST UI products can be used by using the package manager or downloading the source directly. However, we highly recommend using the package manager.
+Install Brioche Editor with npm, or load it from a CDN.
 
 ### Via Package Manager
 
-TOAST UI products are registered in two package managers, [npm](https://www.npmjs.com/). You can conveniently install it using the commands provided by the package manager. When using npm, be sure to use it in the environment [Node.js](https://nodejs.org/en/) is installed.
+Brioche Editor is published on [npm](https://www.npmjs.com/package/brioche-editor).
 
 #### npm
 
@@ -54,51 +36,20 @@ $ npm install --save brioche-editor # Latest Version
 $ npm install --save brioche-editor@<version> # Specific Version
 ```
 
-### Via Contents Delivery Network (CDN)
+### Via CDN
 
-TOAST UI products are available over the CDN powered by [NHN Cloud](https://www.toast.com).
-
-You can use the CDN as below.
+Every npm release is available on jsDelivr:
 
 ```html
-...
-<body>
-  ...
-  <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
-</body>
-...
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/brioche-editor@3/dist/cdn/toastui-editor.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/brioche-editor@3/dist/cdn/toastui-editor-all.min.js"></script>
 ```
 
-If you want to use a specific version, use the tag name instead of `latest` in the url's path.
-
-The CDN directory has the following structure:
-
-```
-- uicdn.toast.com/
-   ├─ editor/
-   │     ├─ latest/
-   │     │    ├─ toastui-editor-all.js
-   │     │    ├─ toastui-editor-all.min.js
-   │     │    ├─ toastui-editor-viewer.js
-   │     │    ├─ toastui-editor-viewer.min.js
-   │     │    ├─ toastui-editor.css
-   │     │    ├─ toastui-editor.min.css
-   │     │    ├─ toastui-editor-viewer.css
-   │     │    ├─ toastui-editor-viewer.min.css
-   │     │    ├─ toastui-editor-only.css
-   │     │    ├─ toastui-editor-only.min.css
-   │     │    └─ theme/
-   │     │         ├─ toastui-editor-dark.css
-   │     │         └─ toastui-editor-dark.min.css
-   │     │    └─ i18n/
-   │     │         └─ ...
-   │     ├─ 2.0.0/
-   │     │    └─ ...
-```
+If you load TOAST UI Editor from `uicdn.toast.com` today, switch to these URLs: the global name (`toastui.Editor`) is unchanged.
 
 ## 🔨 Usage
 
-First, you need to add the container element where TOAST UI Editor (henceforth referred to as 'Editor') will be created.
+First, you need to add the container element where Brioche Editor (henceforth referred to as 'Editor') will be created.
 
 ```html
 ...
@@ -138,43 +89,18 @@ Then, you need to add the CSS files needed for the Editor. Import CSS files in n
 import 'brioche-editor/dist/toastui-editor.css'; // Editor's Style
 ```
 
-### Using in Browser Environment by CDN
-
-```html
-...
-<head>
-  ...
-  <!-- Editor's Style -->
-  <link rel="stylesheet" href="https://uicdn.toast.com/editor/latest/toastui-editor.min.css" />
-</head>
-...
-```
-
-Finally you can create an instance with options and call various API after creating an instance.
-
-```javascript
-const editor = new Editor({
-  el: document.querySelector('#editor'),
-  height: '500px',
-  initialEditType: 'markdown',
-  previewStyle: 'vertical'
-});
-
-editor.getMarkdown();
-```
-
 ### Default Options
 
 - `height`: Height in string or auto ex) `300px` | `auto`
 - `initialEditType`: Initial type to show `markdown` | `wysiwyg`
 - `initialValue`: Initial value. Set Markdown string
 - `previewStyle`: Preview style of Markdown mode `tab` | `vertical`
-- `usageStatistics`: Let us know the _hostname_. We want to learn from you how you are using the Editor. You are free to disable it. `true` | `false`
+- `usageStatistics`: accepted for compatibility and ignored. Brioche never sends usage statistics.
 
 Find out more options [here](https://nhn.github.io/tui.editor/latest/ToastUIEditor).
 
 ## 🦄 Tutorials
 
-- [Viewer](https://github.com/nhn/tui.editor/blob/master/docs/en/viewer.md)
-- [Plugins](https://github.com/nhn/tui.editor/blob/master/docs/en/plugin.md)
-- [Internationalization (i18n)](https://github.com/nhn/tui.editor/blob/master/docs/en/i18n.md)
+- [Viewer](https://github.com/testamx/brioche/blob/master/docs/en/viewer.md)
+- [Plugins](https://github.com/testamx/brioche/blob/master/docs/en/plugin.md)
+- [Internationalization (i18n)](https://github.com/testamx/brioche/blob/master/docs/en/i18n.md)
