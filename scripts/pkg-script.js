@@ -9,15 +9,15 @@ const optionDefinitions = [
 const options = commandLineArgs(optionDefinitions);
 
 const pkgMap = {
-  editor: '@toast-ui/editor',
-  react: '@toast-ui/react-editor',
-  vue: '@toast-ui/vue-editor',
-  toastmark: '@toast-ui/toastmark',
-  chart: '@toast-ui/editor-plugin-chart',
-  color: '@toast-ui/editor-plugin-color-syntax',
-  code: '@toast-ui/editor-plugin-code-syntax-highlight',
-  table: '@toast-ui/editor-plugin-table-merged-cell',
-  uml: '@toast-ui/editor-plugin-uml',
+  editor: 'brioche-editor',
+  react: 'brioche-editor-react',
+  vue: 'brioche-editor-vue',
+  toastmark: 'brioche-toastmark',
+  chart: 'brioche-editor-plugin-chart',
+  color: 'brioche-editor-plugin-color-syntax',
+  code: 'brioche-editor-plugin-code-syntax-highlight',
+  table: 'brioche-editor-plugin-table-merged-cell',
+  uml: 'brioche-editor-plugin-uml',
 };
 
 const pathMap = {

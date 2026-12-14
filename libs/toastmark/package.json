@@ -1,5 +1,5 @@
 {
-  "name": "@toast-ui/toastmark",
+  "name": "brioche-toastmark",
   "version": "0.0.1-alpha.1",
   "description": "ToastMark - Incremental markdown parser extended from CommonMark.js",
   "scripts": {
@@ -17,10 +17,12 @@
     "types"
   ],
   "keywords": [
+    "brioche",
     "markdown",
-    "parser"
+    "parser",
+    "toast-ui-editor"
   ],
-  "author": "NHN",
+  "author": "Brioche contributors",
   "main": "dist/toastmark.js",
   "module": "dist/esm/index.js",
   "license": "MIT",
@@ -30,5 +32,21 @@
     "codemirror": "^5.51.0",
     "entities": "^2.0.0",
     "mdurl": "^1.0.1"
-  }
+  },
+  "private": true,
+  "contributors": [
+    {
+      "name": "NHN Cloud FE Development Lab (original TOAST UI Editor)",
+      "url": "https://github.com/nhn/tui.editor"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/testamx/brioche.git",
+    "directory": "libs/toastmark"
+  },
+  "bugs": {
+    "url": "https://github.com/testamx/brioche/issues"
+  },
+  "homepage": "https://github.com/testamx/brioche#readme"
 }

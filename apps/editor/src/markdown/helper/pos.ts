@@ -1,6 +1,6 @@
 import { AllSelection, Selection } from 'prosemirror-state';
 import { ProsemirrorNode, ResolvedPos } from 'prosemirror-model';
-import { Sourcepos, MdPos } from '@toast-ui/toastmark';
+import { Sourcepos, MdPos } from 'brioche-toastmark';
 import { isWidgetNode } from '@/widget/widgetNode';
 
 export function resolveSelectionPos(selection: Selection) {

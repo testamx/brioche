@@ -7,7 +7,7 @@ import {
   MdNodeType,
   TableCellMdNode,
   MdPos,
-} from '@toast-ui/toastmark';
+} from 'brioche-toastmark';
 import { includes } from './common';
 
 export function hasSpecificTypeAncestor(mdNode: MdNode, ...types: MdNodeType[]) {

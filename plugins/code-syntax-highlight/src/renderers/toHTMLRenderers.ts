@@ -1,5 +1,5 @@
-import type { MdNode, CodeBlockMdNode } from '@toast-ui/editor';
-import type { HTMLToken } from '@toast-ui/toastmark';
+import type { MdNode, CodeBlockMdNode } from 'brioche-editor';
+import type { HTMLToken } from 'brioche-toastmark';
 import { PrismJs } from '@t/index';
 
 const BACKTICK_COUNT = 3;

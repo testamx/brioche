@@ -1,17 +1,17 @@
 {
-  "name": "@toast-ui/editor-plugin-table-merged-cell",
-  "version": "3.1.0",
-  "description": "TOAST UI Editor : Table Merged Cell Plugin",
+  "name": "brioche-editor-plugin-table-merged-cell",
+  "version": "3.2.0",
+  "description": "Brioche Editor : Table Merged Cell Plugin",
   "keywords": [
-    "nhn",
-    "nhn cloud",
+    "brioche",
     "toast",
     "toastui",
     "toast-ui",
     "editor",
     "plugin",
     "table",
-    "merged-cell"
+    "merged-cell",
+    "toast-ui-editor"
   ],
   "main": "dist/toastui-editor-plugin-table-merged-cell.js",
   "files": [
@@ -20,17 +20,17 @@
     "types/index.d.ts"
   ],
   "types": "types/index.d.ts",
-  "author": "NHN Cloud FE Development Lab <dl_javascript@nhn.com>",
+  "author": "Brioche contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nhn/tui.editor.git",
+    "url": "git+https://github.com/testamx/brioche.git",
     "directory": "plugins/table-merged-cell"
   },
   "bugs": {
-    "url": "https://github.com/nhn/tui.editor/issues"
+    "url": "https://github.com/testamx/brioche/issues"
   },
-  "homepage": "https://ui.toast.com",
+  "homepage": "https://github.com/testamx/brioche#readme",
   "browserslist": "last 2 versions, not ie <= 10",
   "scripts": {
     "lint": "eslint .",
@@ -44,5 +44,11 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "contributors": [
+    {
+      "name": "NHN Cloud FE Development Lab (original TOAST UI Editor)",
+      "url": "https://github.com/nhn/tui.editor"
+    }
+  ]
 }

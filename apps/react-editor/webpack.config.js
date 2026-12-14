@@ -13,13 +13,13 @@ const config = {
     },
   },
   externals: {
-    '@toast-ui/editor': {
-      commonjs: '@toast-ui/editor',
-      commonjs2: '@toast-ui/editor',
+    'brioche-editor': {
+      commonjs: 'brioche-editor',
+      commonjs2: 'brioche-editor',
     },
-    '@toast-ui/editor/dist/toastui-editor-viewer': {
-      commonjs: '@toast-ui/editor/dist/toastui-editor-viewer',
-      commonjs2: '@toast-ui/editor/dist/toastui-editor-viewer',
+    'brioche-editor/dist/toastui-editor-viewer': {
+      commonjs: 'brioche-editor/dist/toastui-editor-viewer',
+      commonjs2: 'brioche-editor/dist/toastui-editor-viewer',
     },
     react: {
       commonjs: 'react',

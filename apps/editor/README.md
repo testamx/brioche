@@ -4,7 +4,7 @@
 >
 > TOAST UI Editor is deprecated, and this repository is archived. No new features or bug fixes will be released.
 
-[![npm](https://img.shields.io/npm/v/@toast-ui/editor.svg)](https://www.npmjs.com/package/@toast-ui/editor)
+[![npm](https://img.shields.io/npm/v/brioche-editor.svg)](https://www.npmjs.com/package/brioche-editor)
 
 ## 🚩 Table of Contents
 
@@ -50,8 +50,8 @@ TOAST UI products are registered in two package managers, [npm](https://www.npmj
 #### npm
 
 ```sh
-$ npm install --save @toast-ui/editor # Latest Version
-$ npm install --save @toast-ui/editor@<version> # Specific Version
+$ npm install --save brioche-editor # Latest Version
+$ npm install --save brioche-editor@<version> # Specific Version
 ```
 
 ### Via Contents Delivery Network (CDN)
@@ -115,13 +115,13 @@ The editor can be used by creating an instance with the constructor function. To
 - ES6 Modules
 
 ```javascript
-import Editor from '@toast-ui/editor';
+import Editor from 'brioche-editor';
 ```
 
 - CommonJS
 
 ```javascript
-const Editor = require('@toast-ui/editor');
+const Editor = require('brioche-editor');
 ```
 
 ### Using Namespace in Browser Environment
@@ -135,7 +135,7 @@ Then, you need to add the CSS files needed for the Editor. Import CSS files in n
 ### Using in Node Environment
 
 ```javascript
-import '@toast-ui/editor/dist/toastui-editor.css'; // Editor's Style
+import 'brioche-editor/dist/toastui-editor.css'; // Editor's Style
 ```
 
 ### Using in Browser Environment by CDN
