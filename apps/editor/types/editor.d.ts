@@ -3,7 +3,6 @@ import { EditorView, Decoration, DecorationSet } from 'prosemirror-view';
 import { EditorState, Plugin, PluginKey, Selection, TextSelection } from 'prosemirror-state';
 import { undoInputRule, InputRule, inputRules } from 'prosemirror-inputrules';
 import { keymap } from 'prosemirror-keymap';
-import { Editor } from '@t/index';
 
 import {
   HTMLConvertor,

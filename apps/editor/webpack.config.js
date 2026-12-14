@@ -154,6 +154,11 @@ module.exports = (env) => {
               exclude: /node_modules/,
             },
             {
+              test: /\.m?js$/,
+              include: /node_modules[\\/]dompurify/,
+              use: [path.resolve(__dirname, 'scripts/stripSourceMappingURL.js')],
+            },
+            {
               test: /\.css$/,
               use: [MiniCssExtractPlugin.loader, 'css-loader'],
             },
