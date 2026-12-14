@@ -1,43 +1,26 @@
-import commonjs from '@rollup/plugin-commonjs';
-import { nodeResolve } from '@rollup/plugin-node-resolve';
-import vue from 'rollup-plugin-vue';
 import banner from 'rollup-plugin-banner';
-import * as ts from 'typescript';
 import { version, author, license } from './package.json';
 
-function transpile() {
-  return {
-    name: 'transpile',
-    transform(code) {
-      const result = ts.transpileModule(code, {
-        compilerOptions: {
-          target: 'es5',
-          module: 'es6',
-          importHelpers: true,
-        },
-      });
-
-      return result.outputText;
-    },
-  };
-}
-
 const bannerText = [
-  'TOAST UI Editor : Vue Wrapper',
+  'Brioche Editor : Vue 3 Wrapper',
   `@version ${version} | ${new Date().toDateString()}`,
   `@author ${author}`,
   `@license ${license}`,
 ].join('\n');
 
+const external = ['vue', 'brioche-editor', 'brioche-editor/dist/toastui-editor-viewer'];
+
 export default [
   {
     input: 'src/index.js',
-    output: {
-      dir: 'dist/esm',
-      format: 'es',
-      sourcemap: false,
-    },
-    plugins: [vue({}), commonjs(), nodeResolve(), transpile(), banner(bannerText)],
-    external: ['vue', 'brioche-editor', 'brioche-editor/dist/toastui-editor-viewer'],
+    output: { file: 'dist/esm/index.js', format: 'es', sourcemap: false },
+    plugins: [banner(bannerText)],
+    external,
+  },
+  {
+    input: 'src/index.js',
+    output: { file: 'dist/toastui-vue-editor.js', format: 'cjs', exports: 'named', sourcemap: false },
+    plugins: [banner(bannerText)],
+    external,
   },
 ];

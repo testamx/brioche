@@ -1,7 +1,7 @@
 {
   "name": "brioche-editor-vue",
   "version": "3.3.0",
-  "description": "Brioche Editor for Vue",
+  "description": "Brioche Editor wrapper for Vue 3 (drop-in successor of the TOAST UI Vue wrapper)",
   "main": "dist/toastui-vue-editor.js",
   "module": "dist/esm/index.js",
   "files": [
@@ -10,8 +10,7 @@
   ],
   "scripts": {
     "lint": "eslint .",
-    "serve": "snowpack dev",
-    "build": "webpack build && rollup -c"
+    "build": "rollup -c"
   },
   "homepage": "https://github.com/testamx/brioche#readme",
   "bugs": {
@@ -25,13 +24,10 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "vue": "^2.5.0",
-    "vue-loader": "^15.9.8",
-    "vue-template-compiler": "^2.6.12",
-    "@morgul/snowpack-plugin-vue2": "^0.4.0"
+    "vue": "^3.5.47"
   },
   "peerDependencies": {
-    "vue": "^2.5.0"
+    "vue": "^3.2.0"
   },
   "dependencies": {
     "brioche-editor": "^3.3.0"
@@ -45,5 +41,13 @@
       "name": "NHN Cloud FE Development Lab (original TOAST UI Editor)",
       "url": "https://github.com/nhn/tui.editor"
     }
-  ]
+  ],
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/toastui-vue-editor.js"
+    }
+  }
 }
