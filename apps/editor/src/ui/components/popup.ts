@@ -1,6 +1,6 @@
 import { ExecCommand, HidePopup, PopupInfo, Pos } from '@t/ui';
 import { Emitter } from '@t/event';
-import { closest, cls } from '@/utils/dom';
+import { closest, cls, getEventTarget } from '@/utils/dom';
 import { shallowEqual } from '@/utils/common';
 import html from '../vdom/template';
 import { Component } from '../vdom/component';
@@ -25,10 +25,9 @@ const MARGIN_FROM_RIGHT_SIDE = 20;
 
 export class Popup extends Component<Props, State> {
   private handleMousedown = (ev: MouseEvent) => {
-    if (
-      !closest(ev.target as HTMLElement, `.${cls('popup')}`) &&
-      !closest(ev.target as HTMLElement, this.props.info.fromEl)
-    ) {
+    const target = getEventTarget(ev);
+
+    if (!closest(target, `.${cls('popup')}`) && !closest(target, this.props.info.fromEl)) {
       this.props.hidePopup();
     }
   };

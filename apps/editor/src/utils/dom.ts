@@ -138,6 +138,17 @@ export function getOuterWidth(el: HTMLElement) {
   );
 }
 
+/**
+ * Returns the element that was actually clicked. Inside a Shadow DOM, listeners on `document`
+ * receive the shadow host as `ev.target`, so the editor's popups and menus closed on every click
+ * (nhn/tui.editor#2575).
+ */
+export function getEventTarget(ev: Event) {
+  const path = ev.composedPath ? ev.composedPath() : [];
+
+  return (path.length ? path[0] : ev.target) as HTMLElement;
+}
+
 export function closest(node: Node, found: string | Node) {
   let condition;
 

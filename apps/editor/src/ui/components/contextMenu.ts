@@ -1,6 +1,6 @@
 import { ContextMenuItem, ExecCommand, Pos, VNode } from '@t/ui';
 import { Emitter } from '@t/event';
-import { closest, cls } from '@/utils/dom';
+import { closest, cls, getEventTarget } from '@/utils/dom';
 import html from '../vdom/template';
 import { Component } from '../vdom/component';
 
@@ -39,7 +39,7 @@ export class ContextMenu extends Component<Props, State> {
   }
 
   private handleClickDocument = (ev: MouseEvent) => {
-    if (!closest(ev.target as HTMLElement, `.${cls('context-menu')}`)) {
+    if (!closest(getEventTarget(ev), `.${cls('context-menu')}`)) {
       this.setState({ pos: null });
     }
   };

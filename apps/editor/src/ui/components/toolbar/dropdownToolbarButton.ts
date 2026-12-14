@@ -8,7 +8,7 @@ import {
   ToolbarButtonInfo,
 } from '@t/ui';
 import { Emitter } from '@t/event';
-import { closest, cls } from '@/utils/dom';
+import { closest, cls, getEventTarget } from '@/utils/dom';
 import html from '@/ui/vdom/template';
 import { Component } from '@/ui/vdom/component';
 import { ToolbarGroup } from './toolbarGroup';
@@ -47,11 +47,10 @@ class DropdownToolbarButtonComp extends Component<Props, State> {
     return { ...rect, left: null, right: 10 };
   }
 
-  private handleClickDocument = ({ target }: MouseEvent) => {
-    if (
-      !closest(target as HTMLElement, `.${cls('dropdown-toolbar')}`) &&
-      !closest(target as HTMLElement, '.more')
-    ) {
+  private handleClickDocument = (ev: MouseEvent) => {
+    const target = getEventTarget(ev);
+
+    if (!closest(target, `.${cls('dropdown-toolbar')}`) && !closest(target, '.more')) {
       this.setState({ showDropdown: false, dropdownPos: null });
     }
   };

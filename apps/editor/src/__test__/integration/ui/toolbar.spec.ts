@@ -599,3 +599,42 @@ describe('Event', () => {
     });
   });
 });
+
+// nhn/tui.editor#2575
+describe('toolbar inside a Shadow DOM', () => {
+  let host: HTMLDivElement, editor: Editor;
+
+  beforeEach(() => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+
+    const shadowRoot = host.attachShadow({ mode: 'open' });
+    const el = document.createElement('div');
+
+    shadowRoot.appendChild(el);
+    editor = new Editor({ el, previewStyle: 'vertical', height: '400px' });
+  });
+
+  afterEach(() => {
+    editor.destroy();
+    document.body.removeChild(host);
+  });
+
+  it('keeps the heading popup open when clicking one of its items', () => {
+    const root = host.shadowRoot!;
+    const headingButton = root.querySelector<HTMLElement>('[aria-label="Headings"]')!;
+    const popup = root.querySelector<HTMLElement>(`.${cls('popup')}`)!;
+
+    headingButton.click();
+    const item = getByText(popup, 'Heading 2');
+
+    // in a browser, mousedown happens before click and crosses the shadow boundary
+    item.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, composed: true }));
+
+    expect(popup).toHaveStyle({ display: 'block' });
+
+    item.click();
+
+    expect(editor.getMarkdown()).toBe('## ');
+  });
+});
