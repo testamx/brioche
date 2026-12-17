@@ -115,6 +115,11 @@ function appendMarkTr(tr: Transaction, schema: Schema, marks: MarkInfo[]) {
     from += start[1] + getWidgetNodePos(startNode, start[1] - 1);
     to += end[1] + getWidgetNodePos(endNode, end[1] - 1);
 
+    // the parser can report a column past the end of the line, e.g. for an indented fence
+    // `  ```` while typing: keep positions inside the line (nhn/tui.editor#2585, #2404)
+    from = Math.min(from, startPosListPerLine[startIndex] + startNode.nodeSize - 1);
+    to = Math.min(to, startPosListPerLine[endIndex] + endNode.nodeSize - 1);
+
     if (spec) {
       if (lineBackground) {
         const posInfo = { from, to, startIndex, endIndex };
