@@ -159,11 +159,8 @@ describe('editor', () => {
         editor.changeMode('wysiwyg');
         editor.setPlaceholder('placeholder');
 
-        const result = oneLineTrim`
-          <p><br></p>
-        `;
-
-        expect(editor.getHTML()).toBe(result);
+        // an empty editor returns '' (nhn/tui.editor#3236)
+        expect(editor.getHTML()).toBe('');
       });
     });
 

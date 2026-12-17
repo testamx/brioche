@@ -163,6 +163,25 @@ export default abstract class EditorBase implements Base {
     return this.extraPlugins.map((plugin) => plugin(this.eventEmitter));
   }
 
+  /**
+   * Forget the undo history, e.g. after loading the initial value: otherwise the first Ctrl+Z
+   * empties the editor (nhn/tui.editor#3266). Reconfiguring the state without the history plugin
+   * and then with it again recreates only the history; other plugins keep their state.
+   */
+  clearHistory() {
+    const { state } = this.view;
+    const { plugins } = state;
+    const historyPlugin = plugins.find((plugin) => (plugin as any).key === 'history$');
+
+    if (historyPlugin) {
+      const withoutHistory = state.reconfigure({
+        plugins: plugins.filter((plugin) => plugin !== historyPlugin),
+      });
+
+      this.view.updateState(withoutHistory.reconfigure({ plugins }));
+    }
+  }
+
   focus() {
     this.clearTimer();
     // prevent the error for IE11

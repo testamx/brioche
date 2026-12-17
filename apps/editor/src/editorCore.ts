@@ -265,6 +265,10 @@ class ToastUIEditorCore {
       this.setHTML(this.initialHTML, false);
     }
 
+    // the initial value is the starting point: undo must not go back to an empty editor
+    this.mdEditor.clearHistory();
+    this.wwEditor.clearHistory();
+
     this.commandManager = new CommandManager(
       this.eventEmitter,
       this.mdEditor.commands,
@@ -448,13 +452,17 @@ class ToastUIEditorCore {
    * @param {boolean} [cursorToEnd=true] - move cursor to contents end
    */
   setMarkdown(markdown = '', cursorToEnd = true) {
-    this.mdEditor.setMarkdown(markdown, cursorToEnd);
-
     if (this.isWysiwygMode()) {
+      // only the WYSIWYG update emits 'change': the hidden markdown editor fired it too,
+      // while getMarkdown() still returned the old value (nhn/tui.editor#2769, #3205)
+      this.eventEmitter.holdEventInvoke(() => this.mdEditor.setMarkdown(markdown, cursorToEnd));
+
       const mdNode = this.toastMark.getRootNode();
       const wwNode = this.convertor.toWysiwygModel(mdNode);
 
       this.wwEditor.setModel(wwNode!, cursorToEnd);
+    } else {
+      this.mdEditor.setMarkdown(markdown, cursorToEnd);
     }
   }
 
@@ -507,6 +515,17 @@ class ToastUIEditorCore {
         this.wwEditor.setModel(wwNode!);
       }
     });
+    const { doc } = this.wwEditor.view.state;
+
+    // an empty editor returns '' like getMarkdown(), not '<p><br></p>' (nhn/tui.editor#3236)
+    if (
+      doc.childCount === 1 &&
+      doc.firstChild!.type.name === 'paragraph' &&
+      !doc.firstChild!.content.size
+    ) {
+      return '';
+    }
+
     const html = removeProseMirrorHackNodes(this.wwEditor.view.dom.innerHTML);
 
     if (this.placeholder) {
