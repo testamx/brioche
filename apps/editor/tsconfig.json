@@ -9,6 +9,7 @@
       "@t/*": ["types/*"]
     },
     "lib": ["esnext", "dom", "dom.iterable"],
+    "target": "es2015",
     "types": ["jest", "node", "testing-library__jest-dom", "mdurl", "prosemirror-model", "prosemirror-state", "prosemirror-view", "prosemirror-transform", "prosemirror-commands", "prosemirror-history", "prosemirror-inputrules", "prosemirror-keymap", "orderedmap", "trusted-types"]
   }
 }

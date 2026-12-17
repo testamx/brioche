@@ -22,6 +22,8 @@ jobs:
         run: npm run build:brioche
       - name: Test
         run: npm run test:all
+      - name: ESM smoke test (native ProseMirror classes, as in Vite and Next.js)
+        run: node apps/editor/scripts/esmSmokeTest.mjs
       - name: Type check
         run: |
           npx tsc --noEmit -p apps/editor
