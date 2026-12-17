@@ -17,7 +17,7 @@ export class Tabs extends Component<Props> {
 
   render() {
     return html`
-      <div class="${cls('tabs')}" aria-role="tabpanel">
+      <div class="${cls('tabs')}" role="tabpanel">
         ${this.props.tabs.map(({ name, text }) => {
           const isActive = this.props.activeTab === name;
 
@@ -25,7 +25,7 @@ export class Tabs extends Component<Props> {
             <div
               class="tab-item${isActive ? ' active' : ''}"
               onClick=${(ev: MouseEvent) => this.toggleTab(ev, name)}
-              aria-role="tab"
+              role="tab"
               aria-label="${i18n.get(text)}"
               aria-selected="${isActive ? 'true' : 'false'}"
               tabindex="${isActive ? '0' : '-1'}"

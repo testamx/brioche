@@ -64,7 +64,7 @@ export class ContextMenu extends Component<Props, State> {
                 <li
                   onClick=${handleClick}
                   class="menu-item${disabled ? ' disabled' : ''}"
-                  aria-role="menuitem"
+                  role="menuitem"
                 >
                   <span class="${className}">${label}</span>
                 </li>
@@ -85,7 +85,7 @@ export class ContextMenu extends Component<Props, State> {
   render() {
     const style = { display: this.state.pos ? 'block' : 'none', ...this.state.pos };
 
-    return html`<div class="${cls('context-menu')}" style=${style} aria-role="menu">
+    return html`<div class="${cls('context-menu')}" style=${style} role="menu">
       ${this.getMenuGroupElements()}
     </div>`;
   }

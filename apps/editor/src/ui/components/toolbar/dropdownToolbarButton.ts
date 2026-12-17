@@ -90,6 +90,7 @@ class DropdownToolbarButtonComp extends Component<Props, State> {
           onMouseover=${this.showTooltip}
           onMouseout=${hideTooltip}
           disabled=${disabled}
+          aria-label=${item.text || item.tooltip || ''}
         ></button>
         <div
           class="${cls('dropdown-toolbar')}"

@@ -23,18 +23,18 @@ export class HeadingPopupBody extends Component<Props> {
     return html`
       <ul
         onClick=${(ev: MouseEvent) => this.execCommand(ev)}
-        aria-role="menu"
+        role="menu"
         aria-label="${i18n.get('Headings')}"
       >
         ${[1, 2, 3, 4, 5, 6].map(
           (level) =>
             html`
-              <li data-level="${level}" data-type="Heading" aria-role="menuitem">
+              <li data-level="${level}" data-type="Heading" role="menuitem">
                 <${`h${level}`}>${i18n.get('Heading')} ${level}</$>
               </li>
             `
         )}
-        <li data-type="Paragraph" aria-role="menuitem">
+        <li data-type="Paragraph" role="menuitem">
           <div>${i18n.get('Paragraph')}</div>
         </li>
       </ul>
