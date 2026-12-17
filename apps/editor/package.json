@@ -1,6 +1,6 @@
 {
   "name": "brioche-editor",
-  "version": "3.3.1",
+  "version": "3.4.0",
   "description": "Maintained, drop-in successor to TOAST UI Editor: GFM Markdown + WYSIWYG editor",
   "keywords": [
     "brioche",

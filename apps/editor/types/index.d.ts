@@ -1,4 +1,4 @@
-// Type definitions for TOAST UI Editor v3.3.1
+// Type definitions for TOAST UI Editor v3.4.0
 // TypeScript Version: 4.2.3
 import {
   EditorCore,
