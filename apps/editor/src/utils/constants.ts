@@ -17,6 +17,8 @@ export const HTML_TAG = `(?:${OPEN_TAG}|${CLOSE_TAG})`;
 
 export const reHTMLTag = new RegExp(`^${HTML_TAG}`, 'i');
 export const reBR = /<br\s*\/*>/i;
-export const reHTMLComment = /<! ---->|<!--(?:-?[^>-])(?:-?[^-])*-->/;
+// An HTML block that starts with a comment. The content may contain dashes, e.g. a commented-out
+// Markdown table `| :---: |` (nhn/tui.editor#2795), and may be empty: `<!---->` (nhn/tui.editor#3115).
+export const reHTMLComment = /^<!--[\s\S]*?-->/;
 
 export const ALTERNATIVE_TAG_FOR_BR = '</p><p>';

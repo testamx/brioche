@@ -599,6 +599,37 @@ describe('Convertor', () => {
       assertConverting(markdown, `${markdown}\n`);
     });
 
+    // nhn/tui.editor#2390: an unknown inline tag in a cell emptied the whole document
+    it('table with an unsupported inline html tag keeps the table and what follows', () => {
+      const markdown = source`
+        | a | b |
+        | --- | --- |
+        | a<sup>2</sup> | x |
+
+        after table
+      `;
+      const expected = source`
+        | a | b |
+        | --- | --- |
+        | a2 | x |
+
+        after table
+      `;
+
+      assertConverting(markdown, expected);
+    });
+
+    // nhn/tui.editor#2924, #3095: `$$...$$` in a cell threw and dropped the cell
+    it('table with custom inline syntax in a cell', () => {
+      const markdown = source`
+        | a | b | c |
+        | --- | --- | --- |
+        | a | $$bb^b$$ | cc |
+      `;
+
+      assertConverting(markdown, `${markdown}\n`);
+    });
+
     // nhn/tui.editor#2460: the whole table used to disappear
     it('table with a line break before a list', () => {
       const markdown = source`
@@ -757,6 +788,26 @@ describe('Convertor', () => {
         <blockquote><s>foo</s> bar</blockquote>
       `;
 
+      assertConverting(markdown, expected);
+    });
+  });
+
+  // nhn/tui.editor#2795, #2749, #3217, #3115, #2971, #2172: these used to throw
+  // "Cannot read properties of null (reading '1')" and the editor stayed in markdown mode
+  describe('html blocks without a regular opening tag', () => {
+    it.each([
+      ['a comment containing a markdown table', '<!--\n| hello |\n| :---: |\n| hi |\n-->'],
+      ['an empty comment', '<!---->'],
+      ['a doctype', '<!DOCTYPE html>'],
+      ['an unfinished tag', '<p'],
+    ])('keeps %s verbatim', (_, markdown) => {
+      assertConverting(markdown, markdown);
+    });
+
+    it.each([
+      ['spaces before an html block', '  <div>indented</div>', 'indented'],
+      ['three spaces before an html block', '   <div>hi</div>', 'hi'],
+    ])('does not throw with %s', (_, markdown, expected) => {
       assertConverting(markdown, expected);
     });
   });

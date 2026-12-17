@@ -14,8 +14,8 @@ export function getTextWithoutTrailingNewline(text: string) {
 }
 
 export function isCustomHTMLInlineNode({ schema }: ToWwConvertorState, node: MdNode) {
-  const html = node.literal!;
-  const matched = html.match(reHTMLTag);
+  // nodes such as customInline (`$$...$$`) have no literal (nhn/tui.editor#2924, #3095)
+  const matched = node.literal?.match(reHTMLTag);
 
   if (matched) {
     const [, openTagName, , closeTagName] = matched;
@@ -34,9 +34,34 @@ function isSoftbreak(mdNode: MdNode | null) {
   return mdNode?.type === 'softbreak';
 }
 
+// HTML tags that the table cell converters turn into blocks (or block boundaries)
+const BLOCK_HTML_IN_TABLE_CELL = ['br', 'ul', 'ol', 'li'];
+
+/**
+ * Whether a child of a table cell is inline content that has to live in a paragraph.
+ * Besides text, this includes `$$...$$` custom inline nodes and any inline HTML tag that the
+ * schema doesn't know, like <sup> (nhn/tui.editor#2390, #2924).
+ */
+export function isInlineContentNode(state: ToWwConvertorState, node: MdNode | null) {
+  if (!node) {
+    return false;
+  }
+  if (isInlineNode(node) || node.type === 'customInline' || isCustomHTMLInlineNode(state, node)) {
+    return true;
+  }
+  if (node.type === 'htmlInline') {
+    const matched = node.literal?.match(reHTMLTag);
+    const tagName = matched ? (matched[1] || matched[3]).toLowerCase() : '';
+
+    return !includes(BLOCK_HTML_IN_TABLE_CELL, tagName);
+  }
+
+  return false;
+}
+
 // A <br> before a list in a table cell has already closed the paragraph, so closing
 // unconditionally would close the table cell instead and drop the table (nhn/tui.editor#2460).
-function closeParagraphIfOpen(state: ToWwConvertorState) {
+export function closeParagraphIfOpen(state: ToWwConvertorState) {
   if (state.top().type === state.schema.nodes.paragraph) {
     state.closeNode();
   }
@@ -191,11 +216,11 @@ const convertors: HTMLToWwConvertorMap = {
         state.openNode(paragraph);
       }
     } else if (parent?.type === 'tableCell') {
-      if (prev && (isInlineNode(prev) || isCustomHTMLInlineNode(state, prev))) {
-        state.closeNode();
+      if (prev) {
+        closeParagraphIfOpen(state);
       }
 
-      if (next && (isInlineNode(next) || isCustomHTMLInlineNode(state, next))) {
+      if (isInlineContentNode(state, next)) {
         state.openNode(paragraph);
       }
     }

@@ -19,8 +19,8 @@ import { isElemNode } from '@/utils/dom';
 import {
   htmlToWwConvertors,
   getTextWithoutTrailingNewline,
-  isInlineNode,
-  isCustomHTMLInlineNode,
+  isInlineContentNode,
+  closeParagraphIfOpen,
 } from './htmlToWwConvertors';
 
 import { ToWwConvertorMap } from '@t/convertor';
@@ -234,9 +234,6 @@ const toWwConvertors: ToWwConvertorMap = {
 
   tableCell(state, node, { entering }) {
     if (!(node as TableCellMdNode).ignored) {
-      const hasParaNode = (childNode: MdNode | null) =>
-        childNode && (isInlineNode(childNode) || isCustomHTMLInlineNode(state, childNode));
-
       if (entering) {
         const { tableHeadCell, tableBodyCell, paragraph } = state.schema.nodes;
         const tablePart = node.parent!.parent!;
@@ -252,13 +249,11 @@ const toWwConvertors: ToWwConvertorMap = {
 
         state.openNode(cell, attrs);
 
-        if (hasParaNode(node.firstChild)) {
+        if (isInlineContentNode(state, node.firstChild)) {
           state.openNode(paragraph);
         }
       } else {
-        if (hasParaNode(node.lastChild)) {
-          state.closeNode();
-        }
+        closeParagraphIfOpen(state);
         state.closeNode();
       }
     }
@@ -304,7 +299,14 @@ const toWwConvertors: ToWwConvertorMap = {
 
   htmlInline(state, node) {
     const html = node.literal!;
-    const matched = html.match(reHTMLTag)!;
+    const matched = html.match(reHTMLTag);
+
+    // e.g. an inline <!DOCTYPE html> or <?php ... ?>: keep it as text (nhn/tui.editor#2971)
+    if (!matched) {
+      state.addText(html);
+      return;
+    }
+
     const [, openTagName, , closeTagName] = matched;
     const typeName = (openTagName || closeTagName).toLowerCase();
     const markType = state.schema.marks[typeName];
@@ -331,14 +333,18 @@ const toWwConvertors: ToWwConvertorMap = {
   htmlBlock(state, node) {
     const html = node.literal!;
     const container = document.createElement('div');
-    const isHTMLComment = reHTMLComment.test(html);
+    // CommonMark allows up to three spaces before an HTML block (nhn/tui.editor#2749, #3217)
+    const tag = html.replace(/^\s+/, '');
+    const matched = tag.match(reHTMLTag);
 
-    if (isHTMLComment) {
+    // Comments, <!DOCTYPE>, <?...?>, <![CDATA[...]]> and unfinished tags such as `<p` have no tag
+    // the WYSIWYG schema can represent: keep them verbatim instead of crashing
+    // (nhn/tui.editor#2795, #3115, #2971, #2172)
+    if (!matched || reHTMLComment.test(tag)) {
       state.openNode(state.schema.nodes.htmlComment);
-      state.addText(node.literal!);
+      state.addText(html);
       state.closeNode();
     } else {
-      const matched = html.match(reHTMLTag)!;
       const [, openTagName, , closeTagName] = matched;
 
       const typeName = (openTagName || closeTagName).toLowerCase();
