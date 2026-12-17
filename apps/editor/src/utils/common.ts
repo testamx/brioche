@@ -6,13 +6,15 @@ import { LinkAttributeNames, LinkAttributes } from '@t/editor';
 
 export const isMac = /Mac/.test(navigator.platform);
 const reSpaceMoreThanOne = /[\u0020]+/g;
-const reEscapeChars = /[>(){}[\]+-.!#|]/g;
+// `-` must be escaped: `+-.` is the range from '+' to '.', which includes ',' (nhn/tui.editor#2813)
+const reEscapeChars = /[>(){}[\]+\-.!#|]/g;
 const reEscapeHTML = /<([a-zA-Z_][a-zA-Z0-9\-._]*)(\s|[^\\>])*\/?>|<(\/)([a-zA-Z_][a-zA-Z0-9\-._]*)\s*\/?>|<!--[^-]+-->|<([a-zA-Z_][a-zA-Z0-9\-.:/]*)>/g;
-const reEscapeBackSlash = /\\[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~\\]/g;
+const reBackSlash = /\\/g;
+// text that looks like an HTML entity, e.g. the literal text `&amp;`
+const reEntityLike = /&(?=#\d+;|#x[\da-f]+;|[a-z][a-z\d]*;)/gi;
 const reEscapePairedChars = /[*_~`]/g;
 const reMdImageSyntax = /!\[.*\]\(.*\)/g;
 const reEscapedCharInLinkSyntax = /[[\]]/g;
-const reEscapeBackSlashInSentence = /(?:^|[^\\])\\(?!\\)/g;
 
 const XMLSPECIAL = '[&<>"]';
 const reXmlSpecial = new RegExp(XMLSPECIAL, 'g');
@@ -52,19 +54,27 @@ export function includes<T>(arr: T[], targetItem: T) {
 }
 
 const availableLinkAttributes: LinkAttributeNames[] = ['rel', 'target', 'hreflang', 'type'];
+// Text that would be read as inline syntax anywhere in the line: escape all special characters.
 const reMarkdownTextToEscapeMap = {
   codeblock: /(^ {4}[^\n]+\n*)+/,
-  thematicBreak: /^ *((\* *){3,}|(- *){3,} *|(_ *){3,}) */,
-  atxHeading: /^(#{1,6}) +[\s\S]+/,
   seTextheading: /^([^\n]+)\n *(=|-){2,} */,
-  blockquote: /^( *>[^\n]+.*)+/,
-  list: /^ *(\*+|-+|\d+\.) [\s\S]+/,
   def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +["(]([^\n]+)[")])? */,
   link: /!?\[.*\]\(.*\)/,
   reflink: /!?\[.*\]\s*\[([^\]]*)\]/,
   verticalBar: /\u007C/,
-  fencedCodeblock: /^((`|~){3,})/,
 };
+
+// Text that would start a block (list, heading, quote...): escaping its first marker is enough.
+// Escaping every character of the line broke URLs: `- www.a.com` became `\- www\.a\.com`
+// (nhn/tui.editor#3256).
+const reBlockStartToEscape = [
+  /^( *)(\*+|-+|\++)( )/, // bullet list
+  /^( *\d+)(\.|\))( )/, // ordered list: escape the delimiter after the number
+  /^( *)(#)(#{0,5}(?: |$))/, // ATX heading
+  /^( *)(>)()/, // blockquote
+  /^( *)([*_-])((?: *[*_-]){2,} *$)/, // thematic break
+  /^( *)(`|~)((?:`|~){2,})/, // fenced code block
+];
 
 export function sanitizeLinkAttribute(attribute: LinkAttributes) {
   if (!attribute) {
@@ -123,19 +133,15 @@ export function escapeTextForLink(text: string) {
 
 export function escape(text: string) {
   const aheadReplacer = (matched: string) => `\\${matched}`;
-  const behindReplacer = (matched: string) => `${matched}\\`;
 
   let escapedText = text.replace(reSpaceMoreThanOne, ' ');
 
-  if (reEscapeBackSlash.test(escapedText)) {
-    escapedText = escapedText.replace(reEscapeBackSlash, aheadReplacer);
-  }
-
-  if (reEscapeBackSlashInSentence.test(escapedText)) {
-    escapedText = escapedText.replace(reEscapeBackSlashInSentence, behindReplacer);
-  }
+  // every literal backslash is doubled, so that any number of them survives a round trip
+  // (nhn/tui.editor#2546)
+  escapedText = escapedText.replace(reBackSlash, '\\\\');
 
   escapedText = escapedText.replace(reEscapePairedChars, aheadReplacer);
+  escapedText = escapedText.replace(reEntityLike, aheadReplacer);
 
   if (reEscapeHTML.test(escapedText)) {
     escapedText = escapedText.replace(reEscapeHTML, aheadReplacer);
@@ -143,6 +149,19 @@ export function escape(text: string) {
 
   if (isNeedEscapeText(escapedText)) {
     escapedText = escapedText.replace(reEscapeChars, aheadReplacer);
+  } else {
+    reBlockStartToEscape.some((reBlockStart) => {
+      if (reBlockStart.test(escapedText)) {
+        escapedText = escapedText.replace(
+          reBlockStart,
+          (_, before: string, marker: string, after: string) => `${before}\\${marker}${after}`
+        );
+
+        return true;
+      }
+
+      return false;
+    });
   }
 
   return escapedText;

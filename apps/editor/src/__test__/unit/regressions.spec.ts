@@ -82,4 +82,43 @@ describe('fixed TOAST UI Editor issues', () => {
     expect(container.querySelector('[role="tablist"], [role="tabpanel"]')).not.toBeNull();
     expect(container.querySelector('button.more')).toHaveAttribute('aria-label', 'More');
   });
+
+  describe('escaping text typed in WYSIWYG mode', () => {
+    function toMarkdown(text: string) {
+      const paragraph = document.createElement('p');
+
+      paragraph.textContent = text;
+      editor.setHTML(paragraph.outerHTML);
+
+      return editor.getMarkdown();
+    }
+
+    beforeEach(() => createEditor({ initialEditType: 'wysiwyg' }));
+
+    it.each([
+      // nhn/tui.editor#2813: the comma was escaped
+      ['- foo, bar', '\\- foo, bar'],
+      // nhn/tui.editor#3256: the dots of the URL were escaped
+      ['- http://www.google.com', '\\- http://www.google.com'],
+      ['1. first', '1\\. first'],
+      ['# heading', '\\# heading'],
+      // nhn/tui.editor#2546: 4 backslashes came back as 3
+      ['\\\\\\\\', '\\\\\\\\\\\\\\\\'],
+    ])('%j becomes %j', (text, markdown) => {
+      expect(toMarkdown(text)).toBe(markdown);
+    });
+
+    // Before, '+ item' and '1) item' turned into lists and '&amp;' into '&'.
+    it.each([
+      '- foo, bar', '- http://www.google.com', '-5 degrees', 'a - b', '+ plus item', '* star item',
+      '1. first', '1) first', '1.5 points', '> quote', '# heading', '#hashtag', '***', '---',
+      '- - -', '```', '~~~ x', 'snake_case_name', '2*3*4', 'C:\\path\\to\\file', '\\',
+      '\\\\\\\\', 'end \\', '[not a link](x)', '[ref]: http://x', 'a | b', '<div>',
+      'a < b > c', '&amp;', 'www.example.com/a.b', '`code`', '~~strike~~', '{curly}',
+    ])('%j survives WYSIWYG -> Markdown -> WYSIWYG', (text) => {
+      editor.setMarkdown(toMarkdown(text));
+
+      expect((editor as any).wwEditor.view.state.doc.textContent).toBe(text);
+    });
+  });
 });
