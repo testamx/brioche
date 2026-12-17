@@ -136,6 +136,9 @@ module.exports = (env) => {
             type: 'umd',
             export: 'default',
           },
+          // the default `self` does not exist in Node.js: requiring the package during
+          // server-side rendering threw "self is not defined" (nhn/tui.editor#2494)
+          globalObject: "typeof self !== 'undefined' ? self : this",
           path: path.resolve(__dirname, minify ? 'dist/cdn' : 'dist'),
           filename: `toastui-[name]${minify ? '.min' : ''}.js`,
         },

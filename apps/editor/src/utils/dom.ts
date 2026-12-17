@@ -5,7 +5,6 @@ import isUndefined from 'tui-code-snippet/type/isUndefined';
 import hasClass from 'tui-code-snippet/domUtil/hasClass';
 import addClass from 'tui-code-snippet/domUtil/addClass';
 import removeClass from 'tui-code-snippet/domUtil/removeClass';
-import matches from 'tui-code-snippet/domUtil/matches';
 import { ALTERNATIVE_TAG_FOR_BR, HTML_TAG, OPEN_TAG, reBR } from './constants';
 import { isNil } from './common';
 
@@ -153,7 +152,9 @@ export function closest(node: Node, found: string | Node) {
   let condition;
 
   if (isString(found)) {
-    condition = (target: Node) => matches(target as Element, found);
+    // native Element#matches: tui-code-snippet's version reads Element.prototype when the module
+    // loads, which breaks server-side rendering (nhn/tui.editor#2494)
+    condition = (target: Node) => (target as Element).matches(found);
   } else {
     condition = (target: Node) => target === found;
   }

@@ -24,6 +24,10 @@ jobs:
         run: npm run test:all
       - name: ESM smoke test (native ProseMirror classes, as in Vite and Next.js)
         run: node apps/editor/scripts/esmSmokeTest.mjs
+      - name: The packages load without a browser (server-side rendering)
+        run: |
+          node -e "require('./apps/editor'); require('./apps/editor/dist/toastui-editor-viewer.js'); require('./apps/react-editor')"
+          node --input-type=module -e "await import('./apps/editor/dist/esm/index.js'); await import('./apps/editor/dist/esm/indexViewer.js')"
       - name: Type check
         run: |
           npx tsc --noEmit -p apps/editor
