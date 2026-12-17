@@ -55,13 +55,12 @@ class I18n {
       langSet = this.langs.get(DEFAULT_CODE)!;
     }
 
-    const text = langSet[key];
+    // A missing translation must not break the editor: fall back to English, then to the key
+    // itself. The viewer bundle has no translations at all, and plugins such as color-syntax
+    // ask for theirs (nhn/tui.editor#3255).
+    const text = langSet[key] || this.langs.get(DEFAULT_CODE)?.[key];
 
-    if (!text) {
-      throw new Error(`There is no text key "${key}" in ${code}`);
-    }
-
-    return text;
+    return text || key;
   }
 }
 

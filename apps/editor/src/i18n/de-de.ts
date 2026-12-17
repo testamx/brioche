@@ -16,7 +16,7 @@ Editor.setLanguage(['de', 'de-DE'], {
   Strike: 'Durchgestrichen',
   Code: 'Code',
   Line: 'Trennlinie',
-  Blockquote: 'Blocktext',
+  Blockquote: 'Blockzitat',
   'Unordered list': 'Aufzählung',
   'Ordered list': 'Nummerierte Aufzählung',
   Task: 'Aufgabe',

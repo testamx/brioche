@@ -290,3 +290,22 @@ describe('colorSyntax', () => {
     });
   });
 });
+
+// nhn/tui.editor#3255: the viewer has no translations, and i18n.get('OK') threw
+describe('colorSyntax in the viewer', () => {
+  it('renders without errors', () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const Viewer = require('brioche-editor/dist/toastui-editor-viewer');
+    const el = document.createElement('div');
+
+    expect(() => {
+      const viewer = new Viewer({
+        el,
+        initialValue: '{color:#ff0000}red{color}',
+        plugins: [colorSyntaxPlugin],
+      });
+
+      viewer.destroy();
+    }).not.toThrow();
+  });
+});
